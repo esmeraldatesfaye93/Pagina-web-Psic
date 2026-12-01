@@ -1,0 +1,293 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Residentes | Departamento de Psiquiatría</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+
+    <style>
+        .residentes-container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .residentes-container h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .residentes-subtitulo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .programa {
+            margin-bottom: 45px;
+        }
+
+        .programa h2 {
+            padding-bottom: 12px;
+            border-bottom: 2px solid #777;
+            margin-bottom: 20px;
+        }
+
+        .tabla-residentes {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        .tabla-residentes th,
+        .tabla-residentes td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tabla-residentes th {
+            font-weight: bold;
+        }
+
+        .tabla-residentes tbody tr:hover {
+            background-color: rgba(128, 128, 128, 0.12);
+        }
+
+        .buscador-residentes {
+            width: 100%;
+            max-width: 450px;
+            display: block;
+            margin: 0 auto 30px;
+            padding: 12px 15px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        .generacion-titulo {
+            margin: 25px 0 10px;
+            font-size: 18px;
+        }
+
+        @media (max-width: 650px) {
+            .tabla-residentes {
+                font-size: 13px;
+            }
+
+            .tabla-residentes th,
+            .tabla-residentes td {
+                padding: 9px 7px;
+            }
+
+            .residentes-container {
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="residentes-container">
+
+        <h1>Residentes</h1>
+
+        <p class="residentes-subtitulo">
+            Departamento de Psiquiatría
+        </p>
+
+        <input
+            type="text"
+            id="buscarResidente"
+            class="buscador-residentes"
+            placeholder="Buscar residente por nombre, generación o grado..."
+        >
+
+        <!-- ESPECIALIDAD PSIQUIATRÍA -->
+
+        <section class="programa">
+
+            <h2>Especialidad Psiquiatría</h2>
+
+            <table class="tabla-residentes">
+                <thead>
+                    <tr>
+                        <th>Generación</th>
+                        <th>Título</th>
+                        <th>Nombre</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <!-- R-4 -->
+
+                    <tr><td>2023-2027</td><td>R-4</td><td>DR. CERDA RAMOS JONATHAN JAIR</td></tr>
+                    <tr><td>2023-2027</td><td>R-4</td><td>DRA. CORTÉS ESTRADA PALOMA</td></tr>
+                    <tr><td>2023-2027</td><td>R-4</td><td>DRA. DÁVILA CANTÚ LAURA EKATTERINA</td></tr>
+                    <tr><td>2023-2027</td><td>R-4</td><td>DRA. GARCÍA SALINAS ELIZABETH</td></tr>
+                    <tr><td>2023-2027</td><td>R-4</td><td>DR. GARCÍA ESCAMILLA JONATHAN</td></tr>
+                    <tr><td>2023-2027</td><td>R-4</td><td>DR. GUERRERO TAMEZ JOSÉ ADRIÁN</td></tr>
+                    <tr><td>2023-2027</td><td>R-4</td><td>DR. RUÍZ MEZA RICARDO</td></tr>
+                    <tr><td>2023-2027</td><td>R-4</td><td>DRA. TENORIO VELÁZQUEZ ALEJANDRA LISSETTE</td></tr>
+                    <tr><td>2023-2027</td><td>R-4</td><td>DRA. VEGA CANO MICHELLE AIMMÉ</td></tr>
+                    <tr><td>2023-2027</td><td>R-4</td><td>DRA. ZAMORA MARTÍNEZ PAOLA LIZETH</td></tr>
+
+                    <!-- R-3 -->
+
+                    <tr><td>2024-2028</td><td>R-3</td><td>DRA. ALDAMA GUTIÉRREZ ANDREA LILIAN</td></tr>
+                    <tr><td>2024-2028</td><td>R-3</td><td>DR. ÁVILA MOLINA DANIEL ALEJANDRO</td></tr>
+                    <tr><td>2024-2028</td><td>R-3</td><td>DRA. CÁMARA GUERRA DANIELA</td></tr>
+                    <tr><td>2024-2028</td><td>R-3</td><td>DR. CONTRERAS LEAL JAVIER ALEJANDRO</td></tr>
+                    <tr><td>2024-2028</td><td>R-3</td><td>DR. DE LOS SANTOS RESENDEZ RUBÉN GERARDO</td></tr>
+                    <tr><td>2024-2028</td><td>R-3</td><td>DRA. GONZÁLEZ SÁNCHEZ SEBASTIÁN GERARDO</td></tr>
+                    <tr><td>2024-2028</td><td>R-3</td><td>DRA. GURROLA MORENO JESSIE DORALIZ</td></tr>
+                    <tr><td>2024-2028</td><td>R-3</td><td>DR. HUERECA LUCIO RODRIGO</td></tr>
+                    <tr><td>2024-2028</td><td>R-3</td><td>DRA. MEZA GONZÁLEZ KARLA CECILIA</td></tr>
+                    <tr><td>2024-2028</td><td>R-3</td><td>DRA. RODRÍGUEZ DÍAZ BRENDA CATALINA</td></tr>
+                    <tr><td>2024-2028</td><td>R-3</td><td>DRA. ROJAS NEWMAN MARIAH RENEE</td></tr>
+                    <tr><td>2024-2028</td><td>R-3</td><td>DRA. TORRECILLAS GORDILLO MELIZA JANETH</td></tr>
+                    <tr><td>2024-2028</td><td>R-3</td><td>DR. VÁZQUEZ RAMOS DIEGO JOSÉ</td></tr>
+                    <tr><td>2024-2028</td><td>R-3</td><td>DRA. VILLARREAL SCHIAVONI REGINA</td></tr>
+
+                    <!-- R-2 -->
+
+                    <tr><td>2025-2029</td><td>R-2</td><td>DRA. BORJÓN MUÑOZ SARA ESTEFANÍA</td></tr>
+                    <tr><td>2025-2029</td><td>R-2</td><td>DR. CALDERÓN LOZANO ROBERTO</td></tr>
+                    <tr><td>2025-2029</td><td>R-2</td><td>DR. CANTÚ BAUTISTA EUGENIO</td></tr>
+                    <tr><td>2025-2029</td><td>R-2</td><td>DR. CASCO TOSCA ALEXANDR JEREMÍAS</td></tr>
+                    <tr><td>2025-2029</td><td>R-2</td><td>DRA. ESPÍN CORTÉS GRECIA</td></tr>
+                    <tr><td>2025-2029</td><td>R-2</td><td>DRA. LEAL CASTILLO MONSERRATT</td></tr>
+                    <tr><td>2025-2029</td><td>R-2</td><td>DRA. MANRIQUE AVILÉS JACQUELINE</td></tr>
+                    <tr><td>2025-2029</td><td>R-2</td><td>DR. PÉREZ RAMÍREZ HERIBERTO ISAAC</td></tr>
+                    <tr><td>2025-2029</td><td>R-2</td><td>DRA. SALAZAR CAMACHO LESLY MELISSA</td></tr>
+                    <tr><td>2025-2029</td><td>R-2</td><td>DRA. SAUCEDO TORRES KARLA ANDREA</td></tr>
+                    <tr><td>2025-2029</td><td>R-2</td><td>DR. SILVA VALDES EDGAR OMAR</td></tr>
+                    <tr><td>2025-2029</td><td>R-2</td><td>DR. SUMUANO OCAÑA MIGUEL MAURICIO</td></tr>
+                    <tr><td>2025-2029</td><td>R-2</td><td>DR. TOLEDO GAUNA EMILIO EDUARDO</td></tr>
+                    <tr><td>2025-2029</td><td>R-2</td><td>DR. VERA VIDAURRI ARTURO ALEJANDRO</td></tr>
+
+                    <!-- R-1 -->
+
+                    <tr><td>2026-2030</td><td>R-1</td><td>DRA. ESCOBEDO GARZA ANA VICTORIA</td></tr>
+                    <tr><td>2026-2030</td><td>R-1</td><td>DRA. GARCÍA ESTRADA DENISSE</td></tr>
+                    <tr><td>2026-2030</td><td>R-1</td><td>DRA. GIL FLORES LOURDES</td></tr>
+                    <tr><td>2026-2030</td><td>R-1</td><td>DR. GÓMEZ GONZÁLEZ CARLOS EUGENIO</td></tr>
+                    <tr><td>2026-2030</td><td>R-1</td><td>DR. HERRERA TORRES ABRAHAM ENRIQUE</td></tr>
+                    <tr><td>2026-2030</td><td>R-1</td><td>DR. JUÁREZ REYNA LUIS MARIO</td></tr>
+                    <tr><td>2026-2030</td><td>R-1</td><td>DR. LARA FERREIRA ERICK</td></tr>
+                    <tr><td>2026-2030</td><td>R-1</td><td>DRA. MARTÍNEZ MARTÍNEZ CLAUDIA GABRIELA</td></tr>
+                    <tr><td>2026-2030</td><td>R-1</td><td>DRA. MORÍN GARCÍA CARLA MARISOL</td></tr>
+                    <tr><td>2026-2030</td><td>R-1</td><td>DR. PAZ SALMAN VÍCTOR ALFREDO</td></tr>
+                    <tr><td>2026-2030</td><td>R-1</td><td>DRA. RAMÍREZ GARCÍA CLARISSA</td></tr>
+                    <tr><td>2026-2030</td><td>R-1</td><td>DR. REYNA CRUZ JOSUÉ MIGUEL</td></tr>
+                    <tr><td>2026-2030</td><td>R-1</td><td>DR. RODRÍGUEZ GONZÁLEZ VÍCTOR</td></tr>
+                    <tr><td>2026-2030</td><td>R-1</td><td>DR. SÁNCHEZ TORRES GUILLERMO</td></tr>
+                    <tr><td>2026-2030</td><td>R-1</td><td>DRA. VALENCIA VASQUEZ CITLALLI EGLAIM</td></tr>
+                    <tr><td>2026-2030</td><td>R-1</td><td>DRA. MAYORGA RÍOS WENDY ELIZABETH</td></tr>
+
+                </tbody>
+            </table>
+
+        </section>
+
+
+        <!-- PSIQUIATRÍA INFANTIL -->
+
+        <section class="programa">
+
+            <h2>Psiquiatría Infantil y de la Adolescencia</h2>
+
+            <table class="tabla-residentes">
+
+                <thead>
+                    <tr>
+                        <th>Generación</th>
+                        <th>Título</th>
+                        <th>Nombre</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr><td>2025-2027</td><td>R-2</td><td>DRA. DÁVALOS HIGAREDA ILSE SOFÍA</td></tr>
+                    <tr><td>2025-2027</td><td>R-2</td><td>DRA. GARCÍA LEAL NANCY VALERIA</td></tr>
+                    <tr><td>2025-2027</td><td>R-2</td><td>DRA. PEÑA ALBA NORMA ALICIA</td></tr>
+                    <tr><td>2025-2027</td><td>R-2</td><td>DR. VALDÉZ VILLARREAL ADRIÁN</td></tr>
+
+                    <tr><td>2026-2028</td><td>R-1</td><td>DR. CABRERA AGRAZ FRANCISCO SALVADOR</td></tr>
+                    <tr><td>2026-2028</td><td>R-1</td><td>DR. GARCÍA FLORES ANDRÉS</td></tr>
+                    <tr><td>2026-2028</td><td>R-1</td><td>DRA. GARCÍA UBALDO ANDREA DEL SOCORRO</td></tr>
+                    <tr><td>2026-2028</td><td>R-1</td><td>DRA. PÉREZ ARIZMENDI ALICIA ALEJANDRA MONSERRAT</td></tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- MAESTRÍA -->
+
+        <section class="programa">
+
+            <h2>Maestría en Psicoterapia Clínica y Hospitalaria con Orientación en Adultos</h2>
+
+            <table class="tabla-residentes">
+
+                <thead>
+                    <tr>
+                        <th>Generación</th>
+                        <th>Título</th>
+                        <th>Nombre</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr><td>2024-2026</td><td>M-2</td><td>LIC. GARZA CASTAÑEDA CAROLINA</td></tr>
+                    <tr><td>2024-2026</td><td>M-2</td><td>LIC. MUÑÍZ SÁNCHEZ KAREN YARESSY</td></tr>
+                    <tr><td>2024-2026</td><td>M-2</td><td>LIC. SAUCEDO SAAVEDRA ANDREA BERENICE</td></tr>
+                    <tr><td>2024-2026</td><td>M-2</td><td>LIC. VELAZQUEZ GÓNZALEZ JOSIE DE MARÍA</td></tr>
+
+                    <tr><td>2025-2027</td><td>M-1</td><td>LIC. GARZA RODRÍGUEZ MICHELLE</td></tr>
+                    <tr><td>2025-2027</td><td>M-1</td><td>LIC. GONZÁLEZ LÓPEZ RAQUEL</td></tr>
+                    <tr><td>2025-2027</td><td>M-1</td><td>LIC. ORTEGA CANTÚ MARÍA TERESA</td></tr>
+                    <tr><td>2025-2027</td><td>M-1</td><td>LIC. RODRÍGUEZ RAMÍREZ ISAÍAS</td></tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+
+    <!-- BUSCADOR -->
+
+    <script>
+        const buscador = document.getElementById("buscarResidente");
+
+        buscador.addEventListener("input", function () {
+
+            const filtro = this.value.toLowerCase();
+
+            document.querySelectorAll(".tabla-residentes tbody tr").forEach(fila => {
+
+                const texto = fila.textContent.toLowerCase();
+
+                fila.style.display = texto.includes(filtro) ? "" : "none";
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+```

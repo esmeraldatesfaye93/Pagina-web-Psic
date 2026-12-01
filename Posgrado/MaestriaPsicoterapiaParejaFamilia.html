@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maestría en Psicoterapia Clínica y Hospitalaria con Orientación en Pareja y Familia</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+
+    <style>
+        .programa-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .programa-header {
+            margin-bottom: 30px;
+        }
+
+        .programa-header h1 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .programa-header p {
+            margin: 8px 0;
+        }
+
+        .programa-seccion {
+            margin-bottom: 35px;
+        }
+
+        .programa-seccion h2 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid currentColor;
+        }
+
+        .programa-seccion p {
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .programa-enlace {
+            display: inline-block;
+            margin-top: 10px;
+            text-decoration: underline;
+        }
+
+        .buscador-materias {
+            width: 100%;
+            max-width: 450px;
+            padding: 12px 15px;
+            margin: 10px 0 20px;
+            border: 1px solid #888;
+            border-radius: 8px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+
+        .tabla-plan {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        .tabla-plan th,
+        .tabla-plan td {
+            padding: 12px;
+            border: 1px solid #888;
+            text-align: left;
+        }
+
+        .tabla-plan th {
+            text-align: center;
+        }
+
+        .tabla-plan td:last-child,
+        .tabla-plan th:last-child {
+            text-align: center;
+            width: 120px;
+        }
+
+        .tabla-plan .semestre-titulo td,
+        .tabla-plan .catalogo-titulo td {
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .tabla-plan .catalogo-titulo td {
+            text-align: left;
+        }
+
+        .sin-resultados {
+            display: none;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 650px) {
+            .programa-container {
+                padding: 15px;
+                margin: 20px auto;
+            }
+
+            .programa-header h1 {
+                font-size: 1.5rem;
+            }
+
+            .tabla-plan th,
+            .tabla-plan td {
+                padding: 8px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="programa-container">
+
+        <header class="programa-header">
+            <h1>Maestría en Psicoterapia Clínica y Hospitalaria con Orientación en Pareja y Familia</h1>
+
+            <p><strong>Modalidad:</strong> Escolarizada</p>
+
+            <p>
+                <a
+                    class="programa-enlace"
+                    href="https://posgradomedicina.uanl.mx/pnpc/maestria-en-psicoterapia-clinica-y-hospitalaria/"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Programa en evaluación por el PNPC
+                </a>
+            </p>
+        </header>
+
+        <section class="programa-seccion">
+            <h2>Propósito del Programa Educativo</h2>
+
+            <p>
+                El propósito es formar profesionistas en el nivel de maestría, con las competencias
+                necesarias para impartir diversas modalidades de psicoterapia y utilizar instrumentos
+                de diagnóstico, con el objetivo de prevenir, tratar y rehabilitar los diversos trastornos
+                de la salud mental, a través de intervenciones individuales, de pareja, familiares o bien
+                grupales. Así como que el profesionista adquiera la capacidad de desarrollar estrategias
+                de prevención, diagnóstico y tratamiento de los trastornos mentales, basados en evidencia,
+                y a la par genere conocimiento al plantearse problemas en el área de atención clínica.
+            </p>
+        </section>
+
+        <section class="programa-seccion">
+            <h2>Duración</h2>
+            <p><strong>4 semestres</strong></p>
+        </section>
+
+        <section class="programa-seccion">
+            <h2>Dirigido a</h2>
+
+            <p>
+                Profesionales con Título de Licenciado en Psicología; o el Título de Licenciado en
+                Medicina o su equivalente; y con previo dictamen, del Comité de Selección conformado
+                por Profesores del Departamento de Psiquiatría, de las licenciaturas de Trabajo Social,
+                Enfermería, Pedagogía y otras afines.
+            </p>
+        </section>
+
+        <section class="programa-seccion">
+            <h2>Plan de estudios</h2>
+
+            <input
+                type="text"
+                id="buscarMateria"
+                class="buscador-materias"
+                placeholder="Buscar materia..."
+                aria-label="Buscar materia del plan de estudios">
+
+            <table class="tabla-plan">
+                <thead>
+                    <tr>
+                        <th>Unidad de aprendizaje</th>
+                        <th>Créditos</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <!-- Primer semestre -->
+                    <tr class="semestre-titulo">
+                        <td colspan="2">Primer Semestre</td>
+                    </tr>
+                    <tr>
+                        <td>Psicopatología del Adulto I</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>Enfoques y Técnicas de Psicoterapia de Pareja I: Modelo Centrado en Emociones y Modelo Gottman</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>Enfoques y Técnicas de Psicoterapia de Familia I: Modelos Estructural y Estratégico</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>Bases Epistemológicas de la Terapia de Pareja y Familia</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>Supervisión de Parejas y Familias en Cámara Gesell I</td>
+                        <td>6</td>
+                    </tr>
+                    <tr>
+                        <td>Evolución Histórica y Psicológica de la Terapia de Pareja y Familia</td>
+                        <td>3</td>
+                    </tr>
+
+                    <!-- Segundo semestre -->
+                    <tr class="semestre-titulo">
+                        <td colspan="2">Segundo Semestre</td>
+                    </tr>
+                    <tr>
+                        <td>Psicopatología del Adulto II</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>Enfoques y Técnicas de Psicoterapia de Pareja II: Modelo Centrado en Soluciones y MRI</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>Enfoques y Técnicas de Psicoterapia de Familia II: Modelo Psicoanalítico y Modelo Milán</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>Disfuncionalidad en la Familia y la Pareja con Enfermedad Psiquiátrica</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>Supervisión de Parejas y Familias en Cámara Gesell II</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>Psicoterapia Sexual</td>
+                        <td>4</td>
+                    </tr>
+
+                    <!-- Tercer semestre -->
+                    <tr class="semestre-titulo">
+                        <td colspan="2">Tercer Semestre</td>
+                    </tr>
+                    <tr>
+                        <td>Bases Neuro-biológicas de la Psicoterapia</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>Enfoques y Técnicas de Psicoterapia de Pareja III: Técnicas Avanzadas del Modelo Centrado en Emociones</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>Enfoques y Técnicas de Psicoterapia de Familia III: Terapia Familiar con Niños y Adolescentes</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>Psicoterapia de Pareja y Familia en Enfermedades Médicas</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td>Supervisión de Parejas y Familias en Cámara Gesell III</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>Otras Modalidades de Intervención Psicoterapéutica: Técnicas de Acción</td>
+                        <td>2</td>
+                    </tr>
+
+                    <!-- Cuarto semestre -->
+                    <tr class="semestre-titulo">
+                        <td colspan="2">Cuarto Semestre</td>
+                    </tr>
+                    <tr>
+                        <td>Metodología: Diseño e Implementación de Programas de Intervención</td>
+                        <td>6</td>
+                    </tr>
+                    <tr>
+                        <td>Ética</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>Enfoques y Técnicas de Psicoterapia de Pareja IV: Modelo Conductual Integrativo e Integración de Modelos</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>Enfoques y Técnicas de Psicoterapia de Familia IV: Familias Reconstituidas</td>
+                        <td>2</td>
+                    </tr>
+                    <tr>
+                        <td>Supervisión de Parejas y Familias en Cámara Gesell IV</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>Libre Elección</td>
+                        <td>4</td>
+                    </tr>
+
+                    <!-- Catálogo de libre elección -->
+                    <tr class="catalogo-titulo">
+                        <td colspan="2">Catálogo de Unidades de Aprendizaje de Libre Elección</td>
+                    </tr>
+                    <tr>
+                        <td>Rotación Interna en Servicios o Departamentos del Hospital Universitario “Dr. José Eleuterio González”</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>Rotación Externa Nacional en Hospitales del Sistema Nacional de Salud</td>
+                        <td>4</td>
+                    </tr>
+                    <tr>
+                        <td>Rotación Externa Internacional en Hospitales en el Extranjero</td>
+                        <td>4</td>
+                    </tr>
+
+                </tbody>
+            </table>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
