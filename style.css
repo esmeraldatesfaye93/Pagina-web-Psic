@@ -193,6 +193,55 @@ main {
     padding: 38px 24px 70px;
 }
 
+.pagina-interior {
+    min-height: calc(100vh - 72px);
+}
+
+.contenido-pagina,
+body > section {
+    width: min(980px, calc(100% - 48px));
+    margin: 42px auto;
+    padding: 32px 38px;
+    background: var(--blanco);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    box-shadow: var(--sombra);
+}
+
+.contenido-pagina h1,
+.contenido-pagina h2,
+body > section h1,
+body > section h2 {
+    margin-top: 0;
+    padding-bottom: 12px;
+    color: var(--azul);
+    border-bottom: 3px solid var(--dorado);
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 600;
+}
+
+.contenido-pagina h3,
+body > section h3 {
+    margin: 24px 0 6px;
+    color: var(--azul);
+    font-size: 1rem;
+}
+
+.contenido-pagina p,
+.contenido-pagina li,
+.contenido-pagina address,
+body > section p,
+body > section li,
+body > section address {
+    color: var(--texto);
+    line-height: 1.7;
+}
+
+.contenido-pagina li,
+body > section li {
+    margin: 5px 0;
+}
+
 .foto-inicio {
     margin: 0 auto 28px;
     overflow: hidden;
@@ -688,6 +737,13 @@ main {
 
     .bienvenida-sello {
         display: none;
+    }
+
+    .contenido-pagina,
+    body > section {
+        width: calc(100% - 32px);
+        margin: 24px auto;
+        padding: 24px 20px;
     }
 
     .contacto-panel {
