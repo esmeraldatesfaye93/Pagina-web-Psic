@@ -1,16 +1,420 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tour Virtual</title>
-  <link rel="stylesheet" href="../style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tour Virtual · Departamento de Psiquiatría - UANL</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .tour-dos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin: 24px 0 32px;
+        }
+
+        .tour-foto-card {
+            margin: 0;
+            background: var(--blanco, #ffffff);
+            border: 1px solid var(--borde, #d9e2ec);
+            border-radius: 14px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(0, 51, 102, 0.05);
+            transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+        }
+
+        .tour-foto-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--dorado, #d4a017);
+            box-shadow: 0 10px 24px rgba(0, 51, 102, 0.12);
+        }
+
+        .tour-foto-marco {
+            position: relative;
+            aspect-ratio: 16 / 10;
+            background: #e2e8f0;
+            overflow: hidden;
+        }
+
+        .tour-foto-marco img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 280ms ease;
+        }
+
+        .tour-foto-card:hover .tour-foto-marco img {
+            transform: scale(1.03);
+        }
+
+        .tour-foto-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 10px;
+            background: rgba(0, 43, 87, 0.88);
+            color: var(--dorado, #d4a017);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            border-radius: 6px;
+        }
+
+        .tour-foto-card figcaption {
+            padding: 18px 20px;
+        }
+
+        .tour-foto-card h3 {
+            margin: 0 0 6px;
+            color: var(--azul, #003366);
+            font-size: 1.05rem;
+        }
+
+        .tour-foto-card p {
+            margin: 0;
+            color: var(--texto-suave, #52606d);
+            font-size: 0.9rem;
+            line-height: 1.55;
+        }
+
+        /* Franja inferior de apoyo */
+        .tour-ubicacion-nota {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 20px 24px;
+            background: var(--fondo, #f5f7fa);
+            border: 1px solid var(--borde, #d9e2ec);
+            border-left: 4px solid var(--dorado, #d4a017);
+            border-radius: 12px;
+        }
+
+        .tour-ubicacion-nota strong {
+            display: block;
+            color: var(--azul, #003366);
+            margin-bottom: 4px;
+        }
+
+        .tour-ubicacion-nota p {
+            margin: 0;
+            color: var(--texto-suave, #52606d);
+            font-size: 0.9rem;
+        }
+
+        .tour-btn-mapa {
+            padding: 10px 18px;
+            background: var(--azul, #003366);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 700;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .tour-btn-mapa:hover {
+            opacity: 0.92;
+        }
+
+        /* Visor Lightbox */
+        .tour-lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            background: rgba(10, 22, 38, 0.92);
+        }
+
+        .tour-lightbox.abierto {
+            display: flex;
+        }
+
+        .lightbox-contenido {
+            max-width: 900px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .lightbox-contenido img {
+            max-width: 100%;
+            max-height: 72vh;
+            border-radius: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .lightbox-caption {
+            margin-top: 14px;
+            color: #ffffff;
+        }
+
+        .lightbox-caption h3 {
+            margin: 0 0 4px;
+            color: #d4a017;
+            font-size: 1.15rem;
+        }
+
+        .lightbox-caption p {
+            margin: 0;
+            color: #e2e8f0;
+            font-size: 0.94rem;
+        }
+
+        .lightbox-cerrar,
+        .lightbox-nav {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .lightbox-cerrar:hover,
+        .lightbox-nav:hover {
+            background: #d4a017;
+            color: #003366;
+        }
+
+        .lightbox-cerrar {
+            top: 20px;
+            right: 24px;
+            width: 42px;
+            height: 42px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .lightbox-nav {
+            top: 50%;
+            transform: translateY(-50%);
+            width: 46px;
+            height: 46px;
+            font-size: 1.8rem;
+            line-height: 1;
+        }
+
+        .lightbox-prev { left: 20px; }
+        .lightbox-next { right: 20px; }
+
+        @media (max-width: 760px) {
+            .tour-dos-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-  <main class="pagina-interior">
+<header>
+    <nav aria-label="Navegación principal">
+        <a href="../Index.html" class="brand">
+            <span class="brand-puzzle-logo">
+                <img src="../logo-psiq.jpg" alt="Logos institucionales Departamento de Psiquiatría UANL">
+            </span>
+            <span class="brand-texto">
+                <strong>Departamento de Psiquiatría</strong>
+                <small>Hospital Universitario UANL</small>
+            </span>
+        </a>
+        <ul>
+            <li><a href="../Index.html">Inicio</a></li>
+            <li>
+                <details>
+                    <summary>Departamento</summary>
+                    <div class="submenu">
+                        <span class="submenu-titulo">Jefatura del Departamento de Psiquiatría</span>
+                        <a href="../Jefatura/JefaturaDepto.html">Jefatura</a>
+                        <a href="../Jefatura/Coordinaciones.html">Coordinaciones</a>
+                        <a href="../Jefatura/PlantaMaestros.html">Planta de Maestros</a>
+                        <a href="../Jefatura/Enfermeria.html">Enfermería</a>
+                        <hr class="submenu-sep">
+                        <a href="../Jefatura/TourVirtual.html">Tour Virtual</a>
+                        <a href="../Jefatura/Antecedentes.html">Antecedentes</a>
+                        <a href="../Jefatura/Objetivo.html">Objetivo</a>
+                        <a href="../Jefatura/Mision.html">Misión</a>
+                        <a href="../Jefatura/Vision.html">Visión</a>
+                        <a href="../Jefatura/Organigrama.html">Organigrama</a>
+                        <a href="../Jefatura/Alianzas.html">Alianzas</a>
+                    </div>
+                </details>
+            </li>
+            <li><a href="../Pregrado/Pregrado.html">Pregrado</a></li>
+            <li>
+                <details>
+                    <summary>Posgrado</summary>
+                    <div class="submenu">
+                        <span class="submenu-titulo">Oferta Educativa</span>
+                        <a href="../Posgrado/EspecialidadPsiquiatria.html">Especialidad en Psiquiatría</a>
+                        <a href="../Posgrado/EspecialidadPsiquiatriaInfantil.html">Especialidad en Psiquiatría Infantil y de la Adolescencia</a>
+                        <a href="../Posgrado/MaestriaPsicoterapiaAdultos.html">Maestría en Psicoterapia Clínica y Hospitalaria (Adultos)</a>
+                        <a href="../Posgrado/MaestriaPsicoterapiaParejaFamilia.html">Maestría en Psicoterapia Clínica y Hospitalaria (Pareja y Familia)</a>
+                        <hr class="submenu-sep">
+                        <a href="../Posgrado/Convocatoria.html">Convocatoria</a>
+                        <a href="../Posgrado/Residentes.html">Residentes</a>
+                    </div>
+                </details>
+            </li>
+            <li>
+                <details>
+                    <summary>Investigación</summary>
+                    <div class="submenu">
+                        <span class="submenu-titulo">Investigación</span>
+                        <a href="../Investigacion/ProyectosInvestigacion.html">Proyectos de Investigación</a>
+                        <a href="../Investigacion/CentroInvestigacion.html">Centro de Investigación Psiquiatría</a>
+                    </div>
+                </details>
+            </li>
+            <li><a href="../Asistencia.html">Asistencia</a></li>
+            <li><a href="../Contacto.html" class="btn-contacto">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main class="pagina-interior">
     <section class="contenido-pagina" id="tour-virtual">
-      <h1>Tour Virtual</h1>
+        <span class="tarjeta-etiqueta">Nuestras Instalaciones</span>
+        <h1>Tour Virtual</h1>
+        <p class="seccion-intro">
+            Conoce las instalaciones del Departamento de Psiquiatría en el Hospital Universitario.
+        </p>
+
+        <div class="tour-dos-grid">
+            <figure class="tour-foto-card">
+                <div class="tour-foto-marco">
+                    <img src="../sala de espera .jpg" alt="Instalaciones del Departamento de Psiquiatría">
+                    <span class="tour-foto-badge">Instalaciones</span>
+                </div>
+                <figcaption>
+                    <h3>Título de la fotografía 1</h3>
+                    <p>Breve descripción del área mostrada en la primera fotografía.</p>
+                </figcaption>
+            </figure>
+
+            <figure class="tour-foto-card">
+                <div class="tour-foto-marco">
+                    <img src="../sala de espera 2.jpg" alt="Áreas clínicas y académicas del Departamento de Psiquiatría">
+                    <span class="tour-foto-badge"></span>
+                </div>
+                <figcaption>
+                    <h3>Título de la fotografía 2</h3>
+                    <p>Breve descripción del área mostrada en la segunda fotografía.</p>
+                </figcaption>
+            </figure>
+        </div>
+
+        <div class="tour-ubicacion-nota">
+            <div>
+                <strong>¿Deseas acudir personalmente?</strong>
+            </div>
+            <a href="../Contacto.html" class="tour-btn-mapa">Ver ubicación y horarios →</a>
+        </div>
     </section>
-  </main>
+</main>
+
+<div class="tour-lightbox" id="tourLightbox" aria-hidden="true">
+    <button type="button" class="lightbox-cerrar" id="lightboxCerrar" aria-label="Cerrar">✕</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Anterior">‹</button>
+
+    <div class="lightbox-contenido">
+        <img id="lightboxImg" src="" alt="">
+        <div class="lightbox-caption">
+            <h3 id="lightboxTitulo"></h3>
+            <p id="lightboxDesc"></p>
+        </div>
+    </div>
+
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Siguiente">›</button>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img src="../cintillo.png" alt="Logos institucionales UANL, Hospital Universitario y Departamento de Psiquiatría" class="footer-logo">
+            <div class="footer-info">
+                <strong>Departamento de Psiquiatría · Hospital Universitario “José E. González”</strong>
+                <p>Francisco I. Madero y Gonzalitos S/N, Mitras Centro, 64460 Monterrey, N.L. · Tel: (81) 8348.0585 y 86, ext. 221 y 227 / (81) 8347.6147</p>
+            </div>
+        </div>
+
+        <div class="footer-redes" aria-label="Redes sociales oficiales">
+            <a href="https://www.instagram.com/hupsiquiatria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @hupsiquiatria" title="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+            </a>
+            <a href="https://www.facebook.com/hupsiquiatria" target="_blank" rel="noopener noreferrer" aria-label="Facebook @hupsiquiatria" title="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const menus = document.querySelectorAll('nav details');
+    document.addEventListener('click', (e) => {
+        menus.forEach((m) => {
+            if (!m.contains(e.target)) m.removeAttribute('open');
+        });
+    });
+
+    const tarjetasFoto = Array.from(document.querySelectorAll('.tour-foto-card'));
+    const lightbox = document.getElementById('tourLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxTitulo = document.getElementById('lightboxTitulo');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+    let indiceActual = 0;
+
+    function abrirLightbox(index) {
+        indiceActual = index;
+        const card = tarjetasFoto[indiceActual];
+        const img = card.querySelector('img');
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxTitulo.textContent = card.querySelector('h3').textContent;
+        lightboxDesc.textContent = card.querySelector('p').textContent;
+        lightbox.classList.add('abierto');
+        lightbox.setAttribute('aria-hidden', 'false');
+    }
+
+    function cerrarLightbox() {
+        lightbox.classList.remove('abierto');
+        lightbox.setAttribute('aria-hidden', 'true');
+    }
+
+    tarjetasFoto.forEach((card, i) => {
+        card.addEventListener('click', () => abrirLightbox(i));
+    });
+
+    document.getElementById('lightboxCerrar').addEventListener('click', cerrarLightbox);
+    document.getElementById('lightboxPrev').addEventListener('click', () => {
+        abrirLightbox((indiceActual - 1 + tarjetasFoto.length) % tarjetasFoto.length);
+    });
+    document.getElementById('lightboxNext').addEventListener('click', () => {
+        abrirLightbox((indiceActual + 1) % tarjetasFoto.length);
+    });
+
+    lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) cerrarLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (!lightbox.classList.contains('abierto')) return;
+        if (e.key === 'Escape') cerrarLightbox();
+        if (e.key === 'ArrowLeft') document.getElementById('lightboxPrev').click();
+        if (e.key === 'ArrowRight') document.getElementById('lightboxNext').click();
+    });
+</script>
 </body>
 </html>

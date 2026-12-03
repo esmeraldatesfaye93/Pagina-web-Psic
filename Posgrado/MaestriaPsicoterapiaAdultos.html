@@ -8,304 +8,570 @@
     <link rel="stylesheet" href="../style.css">
 
     <style>
-        .programa-container {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 25px;
+        .programa-wrapper {
+            max-width: 1120px;
+            margin: 28px auto 48px;
+            padding: 0 20px;
         }
 
-        .programa-header {
-            margin-bottom: 30px;
+        /* BANNER SUPERIOR DEL PROGRAMA */
+        .programa-banner {
+            padding: 34px 38px;
+            background: linear-gradient(135deg, #002b57 0%, #003b73 100%);
+            color: #ffffff;
+            border-bottom: 4px solid #d4a017;
+            border-radius: 16px;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 24px rgba(0, 51, 102, 0.12);
         }
 
-        .programa-header h1 {
-            font-size: 2rem;
-            margin-bottom: 15px;
-        }
-
-        .programa-header p {
-            margin: 8px 0;
-        }
-
-        .programa-seccion {
-            margin-bottom: 35px;
-        }
-
-        .programa-seccion h2 {
-            font-size: 1.4rem;
-            margin-bottom: 15px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid currentColor;
-        }
-
-        .programa-seccion p {
-            line-height: 1.7;
-            text-align: justify;
-        }
-
-        .programa-enlace {
+        .programa-banner-tag {
             display: inline-block;
-            margin-top: 10px;
-            text-decoration: underline;
+            margin-bottom: 10px;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #f8d47c;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: 999px;
+        }
+
+        .programa-banner h1 {
+            margin: 0;
+            color: #ffffff;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.9rem;
+            line-height: 1.28;
+            font-weight: 600;
+        }
+
+        /* DISEÑO DE 2 COLUMNAS: CONTENIDO + FICHA LATERAL */
+        .programa-layout {
+            display: grid;
+            grid-template-columns: 1.6fr 0.9fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .programa-principal {
+            background: #ffffff;
+            padding: 32px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+        }
+
+        .programa-principal h2 {
+            margin: 0 0 12px;
+            color: #003366;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.3rem;
+        }
+
+        .programa-principal p {
+            margin: 0 0 28px;
+            color: #334e68;
+            font-size: 0.96rem;
+            line-height: 1.75;
+        }
+
+        /* FICHA TÉCNICA LATERAL */
+        .programa-sidebar {
+            position: sticky;
+            top: 20px;
+            background: #ffffff;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #d4a017;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0, 51, 102, 0.05);
+        }
+
+        .programa-sidebar h3 {
+            margin: 0 0 16px;
+            color: #003366;
+            font-size: 1.05rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .ficha-item {
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .ficha-item:last-of-type {
+            border-bottom: none;
+            margin-bottom: 18px;
+            padding-bottom: 0;
+        }
+
+        .ficha-label {
+            display: block;
+            margin-bottom: 4px;
+            color: #627d98;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .ficha-valor {
+            color: #102a43;
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .ficha-valor strong {
+            color: #003366;
+        }
+
+        .btn-pnpc {
+            display: block;
+            text-align: center;
+            padding: 11px 16px;
+            background: #f0f4f8;
+            color: #003366;
+            border: 1px solid #bcccdc;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 150ms ease, border-color 150ms ease;
+        }
+
+        .btn-pnpc:hover {
+            background: #003366;
+            color: #ffffff;
+            border-color: #003366;
+        }
+
+        /* PLAN DE ESTUDIOS */
+        .plan-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-top: 24px;
+            border-top: 1px solid #e2e8f0;
+            margin-bottom: 18px;
+        }
+
+        .plan-header h2 {
+            margin: 0;
         }
 
         .buscador-materias {
             width: 100%;
-            max-width: 450px;
-            padding: 12px 15px;
-            margin: 10px 0 20px;
-            border: 1px solid #888;
+            max-width: 280px;
+            padding: 9px 13px;
+            border: 1px solid #cbd5e1;
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 0.9rem;
             box-sizing: border-box;
+        }
+
+        .buscador-materias:focus {
+            outline: none;
+            border-color: #003366;
         }
 
         .tabla-plan {
             width: 100%;
             border-collapse: collapse;
-            margin-bottom: 25px;
         }
 
         .tabla-plan th,
         .tabla-plan td {
-            padding: 12px;
-            border: 1px solid #888;
+            padding: 11px 12px;
+            border-bottom: 1px solid #e2e8f0;
             text-align: left;
+            font-size: 0.9rem;
         }
 
         .tabla-plan th {
-            text-align: center;
+            background: #f8fafc;
+            color: #003366;
+            font-weight: 700;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 2px solid #003366;
         }
 
-        .tabla-plan td:last-child,
-        .tabla-plan th:last-child {
+        .tabla-plan th:last-child,
+        .tabla-plan td:last-child {
             text-align: center;
-            width: 120px;
+            width: 95px;
+        }
+
+        .tabla-plan td:last-child {
+            font-weight: 700;
+            color: #003366;
+        }
+
+        .tabla-plan tbody tr:not(.semestre-titulo):hover {
+            background: #f8fafc;
         }
 
         .tabla-plan .semestre-titulo td {
-            font-weight: bold;
-            text-align: center;
+            padding-top: 20px;
+            padding-bottom: 8px;
+            color: #003366;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-bottom: 2px solid #d4a017;
         }
 
         .sin-resultados {
             display: none;
-            margin-top: 15px;
+            margin: 16px 0 0;
+            color: #627d98;
+            text-align: center;
         }
 
-        @media (max-width: 650px) {
-            .programa-container {
-                padding: 15px;
-                margin: 20px auto;
+        @media (max-width: 880px) {
+            .programa-layout {
+                grid-template-columns: 1fr;
             }
 
-            .programa-header h1 {
-                font-size: 1.5rem;
+            .programa-sidebar {
+                position: static;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .programa-banner {
+                padding: 24px 22px;
             }
 
-            .tabla-plan th,
-            .tabla-plan td {
-                padding: 8px;
-                font-size: 0.85rem;
+            .programa-banner h1 {
+                font-size: 1.45rem;
+            }
+
+            .programa-principal {
+                padding: 22px 18px;
             }
         }
     </style>
 </head>
 
 <body>
+<header>
+    <nav aria-label="Navegación principal">
+        <a href="../Index.html" class="brand">
+            <span class="brand-puzzle-logo">
+                <img src="../logo-psiq.jpg" alt="Logos institucionales Departamento de Psiquiatría UANL">
+            </span>
+            <span class="brand-texto">
+                <strong>Departamento de Psiquiatría</strong>
+                <small>Hospital Universitario UANL</small>
+            </span>
+        </a>
+        <ul>
+            <li><a href="../Index.html">Inicio</a></li>
+            <li>
+                <details>
+                    <summary>Departamento</summary>
+                    <div class="submenu">
+                        <span class="submenu-titulo">Jefatura del Departamento de Psiquiatría</span>
+                        <a href="../Jefatura/JefaturaDepto.html">Jefatura</a>
+                        <a href="../Jefatura/Coordinaciones.html">Coordinaciones</a>
+                        <a href="../Jefatura/PlantaMaestros.html">Planta de Maestros</a>
+                        <a href="../Jefatura/Enfermeria.html">Enfermería</a>
+                        <hr class="submenu-sep">
+                        <a href="../Jefatura/TourVirtual.html">Tour Virtual</a>
+                        <a href="../Jefatura/Antecedentes.html">Antecedentes</a>
+                        <a href="../Jefatura/Objetivo.html">Objetivo</a>
+                        <a href="../Jefatura/Mision.html">Misión</a>
+                        <a href="../Jefatura/Vision.html">Visión</a>
+                        <a href="../Jefatura/Organigrama.html">Organigrama</a>
+                        <a href="../Jefatura/Alianzas.html">Alianzas</a>
+                    </div>
+                </details>
+            </li>
+            <li><a href="../Pregrado/Pregrado.html">Pregrado</a></li>
+            <li>
+                <details>
+                    <summary>Posgrado</summary>
+                    <div class="submenu">
+                        <span class="submenu-titulo">Oferta Educativa</span>
+                        <a href="../Posgrado/EspecialidadPsiquiatria.html">Especialidad en Psiquiatría</a>
+                        <a href="../Posgrado/EspecialidadPsiquiatriaInfantil.html">Especialidad en Psiquiatría Infantil y de la Adolescencia</a>
+                        <a href="../Posgrado/MaestriaPsicoterapiaAdultos.html">Maestría en Psicoterapia Clínica y Hospitalaria (Adultos)</a>
+                        <a href="../Posgrado/MaestriaPsicoterapiaParejaFamilia.html">Maestría en Psicoterapia Clínica y Hospitalaria (Pareja y Familia)</a>
+                        <hr class="submenu-sep">
+                        <a href="../Posgrado/Convocatoria.html">Convocatoria</a>
+                        <a href="../Posgrado/Residentes.html">Residentes</a>
+                    </div>
+                </details>
+            </li>
+            <li>
+                <details>
+                    <summary>Investigación</summary>
+                    <div class="submenu">
+                        <span class="submenu-titulo">Investigación</span>
+                        <a href="../Investigacion/ProyectosInvestigacion.html">Proyectos de Investigación</a>
+                        <a href="../Investigacion/CentroInvestigacion.html">Centro de Investigación Psiquiatría</a>
+                    </div>
+                </details>
+            </li>
+            <li><a href="../Asistencia.html">Asistencia</a></li>
+            <li><a href="../Contacto.html" class="btn-contacto">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
 
-    <main class="programa-container">
+<main class="programa-wrapper">
+    <!-- CABECERA AZUL INSTITUCIONAL -->
+    <div class="programa-banner">
+        <span class="programa-banner-tag">Oferta Educativa · Posgrado</span>
+        <h1>Maestría en Psicoterapia Clínica y Hospitalaria con Orientación en Adultos</h1>
+    </div>
 
-        <header class="programa-header">
-            <h1>Maestría en Psicoterapia Clínica y Hospitalaria con Orientación en Adultos</h1>
+    <!-- ESTRUCTURA 2 COLUMNAS: CONTENIDO + FICHA LATERAL -->
+    <div class="programa-layout">
+        <div class="programa-principal">
+            <section>
+                <h2>Propósito del Programa Educativo</h2>
+                <p>
+                    El propósito es formar profesionistas en el nivel de maestría, con las competencias
+                    necesarias para impartir diversas modalidades de psicoterapia y utilizar instrumentos
+                    de diagnóstico, con el objetivo de prevenir, tratar y rehabilitar los diversos trastornos
+                    de la salud mental, a través de intervenciones individuales, de pareja, familiares o bien
+                    grupales. Así como que el profesionista adquiera la capacidad de desarrollar estrategias
+                    de prevención, diagnóstico y tratamiento de los trastornos mentales, basados en evidencia,
+                    y a la par genere conocimiento al plantearse problemas en el área de atención clínica.
+                </p>
+            </section>
 
-            <p><strong>Modalidad:</strong> Escolarizada</p>
+            <section>
+                <div class="plan-header">
+                    <h2>Plan de estudios</h2>
+                    <input
+                        type="text"
+                        id="buscarMateria"
+                        class="buscador-materias"
+                        placeholder="Buscar unidad de aprendizaje..."
+                        aria-label="Buscar materia del plan de estudios">
+                </div>
 
-            <p>
-                <a
-                    class="programa-enlace"
-                    href="https://posgradomedicina.uanl.mx/pnpc/maestria-en-psicoterapia-clinica-y-hospitalaria/"
-                    target="_blank"
-                    rel="noopener noreferrer">
-                    Programa en evaluación por el PNPC
-                </a>
-            </p>
-        </header>
+                <table class="tabla-plan" id="tablaPlan">
+                    <thead>
+                        <tr>
+                            <th>Unidad de aprendizaje</th>
+                            <th>Créditos</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="semestre-titulo">
+                            <td colspan="2">Primer Semestre</td>
+                        </tr>
+                        <tr>
+                            <td>Psicopatología del Adulto I</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>Entrevista Clínica del Adulto I</td>
+                            <td>6</td>
+                        </tr>
+                        <tr>
+                            <td>Introducción a la Psicoterapia</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>Otros Modelos de Intervención I: Comunidad Terapéutica</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>Instrumentos de Evaluación I: Introducción a la Evaluación Colaborativa y Terapéutica</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>Desarrollo Infantil y de la Adolescencia I</td>
+                            <td>3</td>
+                        </tr>
 
-        <section class="programa-seccion">
-            <h2>Propósito del Programa Educativo</h2>
+                        <tr class="semestre-titulo">
+                            <td colspan="2">Segundo Semestre</td>
+                        </tr>
+                        <tr>
+                            <td>Psicopatología del Adulto II</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>Entrevista Clínica del Adulto II</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>Psicoterapia Individual para Pacientes Limítrofes</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>Otros Modelos de Intervención II: Urgencias y Atención en Crisis</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>Desarrollo: Enfoque Neuropsicológico</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>Instrumentos de Evaluación II: Técnicas de Auto-reporte, Escalas e Inventarios</td>
+                            <td>4</td>
+                        </tr>
 
-            <p>
-                El propósito es formar profesionistas en el nivel de maestría, con las competencias
-                necesarias para impartir diversas modalidades de psicoterapia y utilizar instrumentos
-                de diagnóstico, con el objetivo de prevenir, tratar y rehabilitar los diversos trastornos
-                de la salud mental, a través de intervenciones individuales, de pareja, familiares o bien
-                grupales. Así como que el profesionista adquiera la capacidad de desarrollar estrategias
-                de prevención, diagnóstico y tratamiento de los trastornos mentales, basados en evidencia,
-                y a la par genere conocimiento al plantearse problemas en el área de atención clínica.
-            </p>
-        </section>
+                        <tr class="semestre-titulo">
+                            <td colspan="2">Tercer Semestre</td>
+                        </tr>
+                        <tr>
+                            <td>Bases Neuro-biológicas de la Psicoterapia</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>Salud Sexual y Ciclo de Vida</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>Psicoterapia Individual para Pacientes de Alto Funcionamiento</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>Otros Modelos de Intervención III: Enlace y Adicciones</td>
+                            <td>5</td>
+                        </tr>
+                        <tr>
+                            <td>Introducción a la Psicoterapia Familiar</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>Instrumentos de Evaluación III: Test de Rorschach</td>
+                            <td>3</td>
+                        </tr>
 
-        <section class="programa-seccion">
-            <h2>Duración</h2>
-            <p><strong>4 semestres</strong></p>
-        </section>
+                        <tr class="semestre-titulo">
+                            <td colspan="2">Cuarto Semestre</td>
+                        </tr>
+                        <tr>
+                            <td>Metodología: Diseño e Implementación de Programas de Intervención</td>
+                            <td>6</td>
+                        </tr>
+                        <tr>
+                            <td>Ética</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>Terapia Basada en Mentalización y en la Perspectiva de Apego</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>Introducción a la Psicoterapia de Pareja</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>Instrumentos de Evaluación IV: Pruebas basadas en Análisis de Narrativa y Métodos Cualitativos de Análisis</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>Libre Elección</td>
+                            <td>—</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p class="sin-resultados" id="sinResultados">No se encontraron materias que coincidan con tu búsqueda.</p>
+            </section>
+        </div>
 
-        <section class="programa-seccion">
-            <h2>Dirigido a</h2>
+        <!-- FICHA TÉCNICA LATERAL -->
+        <aside class="programa-sidebar">
+            <h3>Ficha del Programa</h3>
 
-            <p>
-                Profesionales con Título de Licenciado en Psicología; o el Título de Licenciado en
-                Medicina o su equivalente; y con previo dictamen, del Comité de Selección conformado
-                por Profesores del Departamento de Psiquiatría, de las licenciaturas de Trabajo Social,
-                Enfermería, Pedagogía y otras afines.
-            </p>
-        </section>
+            <div class="ficha-item">
+                <span class="ficha-label">Modalidad</span>
+                <div class="ficha-valor"><strong>Escolarizada</strong></div>
+            </div>
 
-        <section class="programa-seccion">
-            <h2>Plan de estudios</h2>
+            <div class="ficha-item">
+                <span class="ficha-label">Duración</span>
+                <div class="ficha-valor"><strong>4 semestres</strong></div>
+            </div>
 
-            <input
-                type="text"
-                id="buscarMateria"
-                class="buscador-materias"
-                placeholder="Buscar materia..."
-                aria-label="Buscar materia del plan de estudios">
+            <div class="ficha-item">
+                <span class="ficha-label">Dirigido a</span>
+                <div class="ficha-valor">
+                    Profesionales con Título de Licenciado en Psicología; o el Título de Licenciado en Medicina o su equivalente; y con previo dictamen del Comité de Selección conformado por Profesores del Departamento de Psiquiatría, de las licenciaturas de Trabajo Social, Enfermería, Pedagogía y áreas afines.
+                </div>
+            </div>
 
-            <table class="tabla-plan">
-                <thead>
-                    <tr>
-                        <th>Unidad de aprendizaje</th>
-                        <th>Créditos</th>
-                    </tr>
-                </thead>
+            <a class="btn-pnpc" href="https://posgradomedicina.uanl.mx/pnpc/maestria-en-psicoterapia-clinica-y-hospitalaria/" target="_blank" rel="noopener noreferrer">
+                Programa en evaluación por el PNPC ↗
+            </a>
+        </aside>
+    </div>
+</main>
 
-                <tbody>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <img src="../cintillo.png" alt="Logos institucionales UANL, Hospital Universitario y Departamento de Psiquiatría" class="footer-logo">
+            <div class="footer-info">
+                <strong>Departamento de Psiquiatría · Hospital Universitario “José E. González”</strong>
+                <p>Francisco I. Madero y Gonzalitos S/N, Mitras Centro, 64460 Monterrey, N.L. · Tel: (81) 8348.0585 y 86, ext. 221 y 227 / (81) 8347.6147</p>
+            </div>
+        </div>
 
-                    <!-- Primer semestre -->
-                    <tr class="semestre-titulo">
-                        <td colspan="2">Primer Semestre</td>
-                    </tr>
-                    <tr>
-                        <td>Psicopatología del Adulto I</td>
-                        <td>3</td>
-                    </tr>
-                    <tr>
-                        <td>Entrevista Clínica del Adulto I</td>
-                        <td>6</td>
-                    </tr>
-                    <tr>
-                        <td>Introducción a la Psicoterapia</td>
-                        <td>2</td>
-                    </tr>
-                    <tr>
-                        <td>Otros Modelos de Intervención I: Comunidad Terapéutica</td>
-                        <td>2</td>
-                    </tr>
-                    <tr>
-                        <td>Instrumentos de Evaluación I: Introducción a la Evaluación Colaborativa y Terapéutica</td>
-                        <td>4</td>
-                    </tr>
-                    <tr>
-                        <td>Desarrollo Infantil y de la Adolescencia I</td>
-                        <td>3</td>
-                    </tr>
+        <div class="footer-redes" aria-label="Redes sociales oficiales">
+            <a href="https://www.instagram.com/hupsiquiatria/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @hupsiquiatria" title="Instagram">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+            </a>
+            <a href="https://www.facebook.com/hupsiquiatria" target="_blank" rel="noopener noreferrer" aria-label="Facebook @hupsiquiatria" title="Facebook">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+            </a>
+        </div>
+    </div>
+</footer>
 
-                    <!-- Segundo semestre -->
-                    <tr class="semestre-titulo">
-                        <td colspan="2">Segundo Semestre</td>
-                    </tr>
-                    <tr>
-                        <td>Psicopatología del Adulto II</td>
-                        <td>3</td>
-                    </tr>
-                    <tr>
-                        <td>Entrevista Clínica del Adulto II</td>
-                        <td>3</td>
-                    </tr>
-                    <tr>
-                        <td>Psicoterapia Individual para Pacientes Limítrofes</td>
-                        <td>4</td>
-                    </tr>
-                    <tr>
-                        <td>Otros Modelos de Intervención II: Urgencias y Atención en Crisis</td>
-                        <td>3</td>
-                    </tr>
-                    <tr>
-                        <td>Desarrollo: Enfoque Neuropsicológico</td>
-                        <td>3</td>
-                    </tr>
-                    <tr>
-                        <td>Instrumentos de Evaluación II: Técnicas de Auto-reporte, Escalas e Inventarios</td>
-                        <td>4</td>
-                    </tr>
+<script>
+    const menus = document.querySelectorAll('nav details');
+    document.addEventListener('click', (e) => {
+        menus.forEach((m) => {
+            if (!m.contains(e.target)) m.removeAttribute('open');
+        });
+    });
 
-                    <!-- Tercer semestre -->
-                    <tr class="semestre-titulo">
-                        <td colspan="2">Tercer Semestre</td>
-                    </tr>
-                    <tr>
-                        <td>Bases Neuro-biológicas de la Psicoterapia</td>
-                        <td>4</td>
-                    </tr>
-                    <tr>
-                        <td>Salud Sexual y Ciclo de Vida</td>
-                        <td>2</td>
-                    </tr>
-                    <tr>
-                        <td>Psicoterapia Individual para Pacientes de Alto Funcionamiento</td>
-                        <td>4</td>
-                    </tr>
-                    <tr>
-                        <td>Otros Modelos de Intervención III: Enlace y Adicciones</td>
-                        <td>5</td>
-                    </tr>
-                    <tr>
-                        <td>Introducción a la Psicoterapia Familiar</td>
-                        <td>2</td>
-                    </tr>
-                    <tr>
-                        <td>Instrumentos de Evaluación III: Test de Rorschach</td>
-                        <td>3</td>
-                    </tr>
+    const inputBusqueda = document.getElementById('buscarMateria');
+    const filas = document.querySelectorAll('#tablaPlan tbody tr');
+    const sinResultados = document.getElementById('sinResultados');
 
-                    <!-- Cuarto semestre -->
-                    <tr class="semestre-titulo">
-                        <td colspan="2">Cuarto Semestre</td>
-                    </tr>
-                    <tr>
-                        <td>Metodología: Diseño e Implementación de Programas de Intervención</td>
-                        <td>6</td>
-                    </tr>
-                    <tr>
-                        <td>Ética</td>
-                        <td>2</td>
-                    </tr>
-                    <tr>
-                        <td>Terapia Basada en Mentalización y en la Perspectiva de Apego</td>
-                        <td>2</td>
-                    </tr>
-                    <tr>
-                        <td>Introducción a la Psicoterapia de Pareja</td>
-                        <td>2</td>
-                    </tr>
-                    <tr>
-                        <td>Instrumentos de Evaluación IV: Pruebas basadas en Análisis de Narrativa y Métodos Cualitativos de Análisis</td>
-                        <td>4</td>
-                    </tr>
-                    <tr>
-                        <td>Libre Elección</td>
-                        <td>—</td>
-                    </tr>
+    inputBusqueda.addEventListener('input', () => {
+        const texto = inputBusqueda.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        let visibles = 0;
 
-                </tbody>
-            </table>
+        filas.forEach((fila) => {
+            const esTitulo = fila.classList.contains('semestre-titulo');
+            if (esTitulo) {
+                fila.style.display = texto === '' ? '' : 'none';
+                return;
+            }
 
+            const contenido = fila.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            if (contenido.includes(texto)) {
+                fila.style.display = '';
+                visibles++;
+            } else {
+                fila.style.display = 'none';
+            }
+        });
 
-        </section>
-
-    </main>
-
-
+        sinResultados.style.display = visibles === 0 ? 'block' : 'none';
+    });
+</script>
 </body>
 </html>
