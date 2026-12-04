@@ -1,14 +1,292 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alianzas</title>
-  <link rel="stylesheet" href="../style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alianzas · Departamento de Psiquiatría - UANL</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        main.pagina-interior {
+            padding-top: 34px;
+        }
+
+        #alianzas .tarjeta-etiqueta {
+            display: inline-block;
+            margin-top: 4px;
+            margin-bottom: 10px;
+        }
+
+        .alianzas-hero-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 24px 28px;
+            margin: 22px 0 30px;
+            background: linear-gradient(135deg, #002b57 0%, #003b73 100%);
+            color: #ffffff;
+            border-bottom: 4px solid var(--dorado, #d4a017);
+            border-radius: 16px;
+            box-shadow: 0 10px 24px rgba(0, 51, 102, 0.14);
+        }
+
+        .alianzas-hero-info {
+            max-width: 580px;
+        }
+
+        .alianzas-hero-info span {
+            display: block;
+            margin-bottom: 4px;
+            color: #f8d47c;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .alianzas-hero-info strong {
+            display: block;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.25rem;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .alianzas-hero-info small {
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            display: block;
+        }
+
+        .alianzas-hero-stats {
+            display: flex;
+            gap: 12px;
+        }
+
+        .stat-mini {
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-mini strong {
+            display: block;
+            font-size: 1.2rem;
+            color: #f8d47c;
+            line-height: 1.1;
+        }
+
+        .stat-mini span {
+            font-size: 0.74rem;
+            color: #e2e8f0;
+        }
+
+        .dir-controles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .dir-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .dir-tab {
+            padding: 8px 15px;
+            background: #f5f7fa;
+            color: var(--azul, #003366);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid #d9e2ec;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 150ms ease;
+        }
+
+        .dir-tab:hover {
+            border-color: var(--azul, #003366);
+        }
+
+        .dir-tab.activo {
+            background: var(--azul, #003366);
+            color: #ffffff;
+            border-color: var(--azul, #003366);
+        }
+
+        .dir-buscador {
+            width: 100%;
+            max-width: 280px;
+            padding: 9px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+        }
+
+        .dir-buscador:focus {
+            outline: none;
+            border-color: var(--azul, #003366);
+        }
+
+        .bloque-alianzas {
+            margin-bottom: 36px;
+        }
+
+        .bloque-header-linea {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--dorado, #d4a017);
+        }
+
+        .subtitulo-bloque {
+            margin: 0;
+            color: var(--azul, #003366);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.24rem;
+        }
+
+        .contador-pill {
+            padding: 4px 12px;
+            background: #e6f0fa;
+            color: var(--azul, #003366);
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .bloque-descripcion {
+            margin: 0 0 18px;
+            color: #52606d;
+            font-size: 0.93rem;
+            line-height: 1.6;
+        }
+
+        .alianzas-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .alianza-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 14px 18px;
+            background: #ebf0f5;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            transition: border-color 150ms ease, background-color 150ms ease;
+        }
+
+        .alianza-card:hover {
+            background: #e2e8f0;
+            border-color: #94a3b8;
+        }
+
+        .alianza-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .alianza-icono {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: #ffffff;
+            color: var(--azul, #003366);
+            border: 1px solid var(--borde, #d9e2ec);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .alianza-icono svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .alianza-nombre {
+            margin: 0;
+            color: #102a43;
+            font-size: 0.92rem;
+            font-weight: 600;
+            line-height: 1.38;
+        }
+
+        .alianza-badge {
+            padding: 4px 11px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .badge-nacional {
+            background: #e6f0fa;
+            color: #003366;
+        }
+
+        .badge-internacional {
+            background: #fef6e0;
+            color: #8a6300;
+        }
+
+        .badge-social {
+            background: #edf2f7;
+            color: #334e68;
+        }
+
+        .sin-resultados {
+            display: none;
+            padding: 28px;
+            color: var(--texto-suave, #52606d);
+            font-size: 0.95rem;
+            text-align: center;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 820px) {
+            .alianzas-grid {
+                grid-template-columns: 1fr;
+            }
+            .alianzas-hero-stats {
+                width: 100%;
+            }
+            .stat-mini {
+                flex: 1;
+            }
+            .dir-buscador {
+                max-width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
-      <header>
-   <nav aria-label="Navegación principal">
+<header>
+    <nav aria-label="Navegación principal">
         <a href="../Index.html" class="brand">
             <span class="brand-puzzle-logo">
                 <img src="../logo-psiq.jpg" alt="Logos institucionales Departamento de Psiquiatría UANL">
@@ -32,9 +310,6 @@
                         <hr class="submenu-sep">
                         <a href="../Jefatura/TourVirtual.html">Tour Virtual</a>
                         <a href="../Jefatura/Antecedentes.html">Antecedentes</a>
-                        <a href="../Jefatura/Objetivo.html">Objetivo</a>
-                        <a href="../Jefatura/Mision.html">Misión</a>
-                        <a href="../Jefatura/Vision.html">Visión</a>
                         <a href="../Jefatura/Organigrama.html">Organigrama</a>
                         <a href="../Jefatura/Alianzas.html">Alianzas</a>
                     </div>
@@ -71,41 +346,256 @@
         </ul>
     </nav>
 </header>
-    
-  <main class="pagina-interior">
-    <section class="contenido-pagina">
-  <h2>Alianzas</h2>
-  <p>Las siguientes Instituciones han recibido en Rotación bajo convenio específico a nuestros estudiantes y maestros de Posgrado.</p>
-  <ul>
-    <li>Instituto Nacional de Nutrición “Salvador Zubirán” (México, DF).</li>
-    <li>Hospital Infantil SSNL, Monterrey NL, México.</li>
-    <li>Instituto Nacional de Psiquiatría “Juan Ramón de la Fuente”, (México, DF)</li>
-    <li>Universidad de Texas, la Clínica Meninger en Topeka, Kansas,</li>
-    <li>Center for Research in Medical Education and Health Care, de Thomas Jefferson Medical Collage de la Universidad Thomas Jefferson en Philadelphia, Pennsylvania</li>
-    <li>Hospital Fray Bernardino Alvarez (México, DF)</li>
-    <li>Hospital Psiquiátrico SS NL</li>
-    <li>Hospital Psiquiátrico IMSS, Monterrey NL, México</li>
-    <li>Harvard School of Public Health (Boston, MSS) USA</li>
-    <li>Pittsburgh University Hospital, Pennsylvania, USA</li>
-    <li>Cincinnati Children’s Hospital Medical Center, USA</li>
-    <li>Universidad Castilla la Mancha, España.</li>
-  </ul>
 
-  <h2>Colaboración con asociaciones ciudadanas e instituciones públicas</h2>
-  <p>Estas son algunas instituciones en las que ha colaborado nuestro departamento:</p>
-  <ul>
-    <li>Instituto Nacional de Nutrición “Salvador Zubirán” (México, DF).</li>
-    <li>DIF Nuevo León</li>
-    <li>Centro Capullos DIF Nuevo León</li>
-    <li>Centro de Integración Juvenil AC</li>
-    <li>SEP</li>
-    <li>Ingenium (Familias unidas por la Salud Mental).</li>
-  </ul>
+<main class="pagina-interior">
+    <section class="contenido-pagina" id="alianzas">
+        <span class="tarjeta-etiqueta">Vinculación Académica y Clínica</span>
+        <h1>Alianzas</h1>
+        <p class="seccion-intro">
+            Red de hospitales, universidades, centros de investigación, asociaciones ciudadanas e instituciones públicas con las que colabora el Departamento de Psiquiatría.
+        </p>
 
+        <div class="alianzas-hero-card">
+            <div class="alianzas-hero-info">
+                <span>Convenios y Vinculación</span>
+                <strong>Red Nacional e Internacional</strong>
+                <small>Sedes receptoras de rotación clínica para estudiantes y profesores de posgrado, así como organismos aliados en salud mental comunitaria.</small>
+            </div>
+            <div class="alianzas-hero-stats">
+                <div class="stat-mini">
+                    <strong>12</strong>
+                    <span>Sedes de Rotación</span>
+                </div>
+                <div class="stat-mini">
+                    <strong>6</strong>
+                    <span>Aliados Públicos</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="dir-controles">
+            <div class="dir-tabs" role="tablist" aria-label="Filtrar alianzas por alcance">
+                <button type="button" class="dir-tab activo" data-filtro="todas">Todas (18)</button>
+                <button type="button" class="dir-tab" data-filtro="nacional">México (12)</button>
+                <button type="button" class="dir-tab" data-filtro="internacional">Extranjero (6)</button>
+            </div>
+            <input
+                type="text"
+                id="buscarAlianza"
+                class="dir-buscador"
+                placeholder="Buscar institución, ciudad o país..."
+                aria-label="Buscar institución">
+        </div>
+
+        <div class="bloque-alianzas" id="bloqueRotacion">
+            <div class="bloque-header-linea">
+                <h2 class="subtitulo-bloque">Sedes de Rotación de Posgrado</h2>
+                <span class="contador-pill" id="contadorRotacion">12 instituciones</span>
+            </div>
+            <p class="bloque-descripcion">
+                Las siguientes instituciones han recibido en rotación bajo convenio específico a nuestros estudiantes y maestros de Posgrado:
+            </p>
+
+            <div class="alianzas-grid" id="gridRotacion">
+                <article class="alianza-card" data-alcance="nacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Instituto Nacional de Nutrición “Salvador Zubirán”</h3>
+                    </div>
+                    <span class="alianza-badge badge-nacional">CDMX, México</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="nacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Hospital Infantil SSNL</h3>
+                    </div>
+                    <span class="alianza-badge badge-nacional">Monterrey, N.L.</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="nacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Instituto Nacional de Psiquiatría “Juan Ramón de la Fuente”</h3>
+                    </div>
+                    <span class="alianza-badge badge-nacional">CDMX, México</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="internacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Universidad de Texas · Clínica Menninger</h3>
+                    </div>
+                    <span class="alianza-badge badge-internacional">Topeka, Kansas</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="internacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Center for Research in Medical Education and Health Care · Thomas Jefferson Medical College</h3>
+                    </div>
+                    <span class="alianza-badge badge-internacional">Filadelfia, PA</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="nacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Hospital Fray Bernardino Álvarez</h3>
+                    </div>
+                    <span class="alianza-badge badge-nacional">CDMX, México</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="nacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Hospital Psiquiátrico SSNL</h3>
+                    </div>
+                    <span class="alianza-badge badge-nacional">Nuevo León</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="nacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Hospital Psiquiátrico IMSS</h3>
+                    </div>
+                    <span class="alianza-badge badge-nacional">Monterrey, N.L.</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="internacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Harvard School of Public Health</h3>
+                    </div>
+                    <span class="alianza-badge badge-internacional">Boston, MA</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="internacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Pittsburgh University Hospital</h3>
+                    </div>
+                    <span class="alianza-badge badge-internacional">Pensilvania, USA</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="internacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Cincinnati Children’s Hospital Medical Center</h3>
+                    </div>
+                    <span class="alianza-badge badge-internacional">Ohio, USA</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="internacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Universidad de Castilla-La Mancha</h3>
+                    </div>
+                    <span class="alianza-badge badge-internacional">España</span>
+                </article>
+            </div>
+        </div>
+
+        <div class="bloque-alianzas" id="bloqueColaboracion">
+            <div class="bloque-header-linea">
+                <h2 class="subtitulo-bloque">Colaboración con Asociaciones Ciudadanas e Instituciones Públicas</h2>
+                <span class="contador-pill" id="contadorColaboracion">6 instituciones</span>
+            </div>
+            <p class="bloque-descripcion">
+                Estas son algunas instituciones en las que ha colaborado nuestro departamento:
+            </p>
+
+            <div class="alianzas-grid" id="gridColaboracion">
+                <article class="alianza-card" data-alcance="nacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Instituto Nacional de Nutrición “Salvador Zubirán”</h3>
+                    </div>
+                    <span class="alianza-badge badge-nacional">CDMX, México</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="nacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">DIF Nuevo León</h3>
+                    </div>
+                    <span class="alianza-badge badge-social">Institución Pública</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="nacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Centro Capullos · DIF Nuevo León</h3>
+                    </div>
+                    <span class="alianza-badge badge-social">Asistencia Social</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="nacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Centro de Integración Juvenil, A.C.</h3>
+                    </div>
+                    <span class="alianza-badge badge-social">Asociación Civil</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="nacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Secretaría de Educación Pública (SEP)</h3>
+                    </div>
+                    <span class="alianza-badge badge-social">Sector Educativo</span>
+                </article>
+
+                <article class="alianza-card" data-alcance="nacional">
+                    <div class="alianza-info">
+                        <span class="alianza-icono" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                        </span>
+                        <h3 class="alianza-nombre">Ingenium (Familias Unidas por la Salud Mental)</h3>
+                    </div>
+                    <span class="alianza-badge badge-social">Asociación Civil</span>
+                </article>
+            </div>
+        </div>
+
+        <p id="sinResultados" class="sin-resultados">No se encontraron instituciones con ese criterio de búsqueda.</p>
     </section>
-  </main>
+</main>
 
-  <footer class="site-footer">
+<footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-brand">
             <img src="../cintillo.png" alt="Logos institucionales UANL, Hospital Universitario y Departamento de Psiquiatría" class="footer-logo">
@@ -139,6 +629,64 @@
             if (!m.contains(e.target)) m.removeAttribute('open');
         });
     });
+
+    const tabs = document.querySelectorAll('.dir-tab');
+    const buscador = document.getElementById('buscarAlianza');
+    const sinResultados = document.getElementById('sinResultados');
+
+    const grupos = [
+        {
+            bloque: document.getElementById('bloqueRotacion'),
+            cards: document.querySelectorAll('#gridRotacion .alianza-card'),
+            contador: document.getElementById('contadorRotacion')
+        },
+        {
+            bloque: document.getElementById('bloqueColaboracion'),
+            cards: document.querySelectorAll('#gridColaboracion .alianza-card'),
+            contador: document.getElementById('contadorColaboracion')
+        }
+    ];
+
+    let filtroActual = 'todas';
+
+    function normalizar(texto) {
+        return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function actualizarAlianzas() {
+        const termino = normalizar(buscador.value.trim());
+        let algunVisible = false;
+
+        grupos.forEach((grupo) => {
+            let visibles = 0;
+            grupo.cards.forEach((card) => {
+                const coincideFiltro = filtroActual === 'todas' || card.dataset.alcance === filtroActual;
+                const coincideTexto = normalizar(card.textContent).includes(termino);
+                const mostrar = coincideFiltro && coincideTexto;
+
+                card.style.display = mostrar ? '' : 'none';
+                if (mostrar) visibles++;
+            });
+
+            grupo.bloque.style.display = visibles > 0 ? '' : 'none';
+            grupo.contador.textContent = `${visibles} instituci${visibles === 1 ? 'ón' : 'ones'}`;
+
+            if (visibles > 0) algunVisible = true;
+        });
+
+        sinResultados.style.display = algunVisible ? 'none' : 'block';
+    }
+
+    tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            tabs.forEach((t) => t.classList.remove('activo'));
+            tab.classList.add('activo');
+            filtroActual = tab.dataset.filtro;
+            actualizarAlianzas();
+        });
+    });
+
+    buscador.addEventListener('input', actualizarAlianzas);
 </script>
 </body>
 </html>
