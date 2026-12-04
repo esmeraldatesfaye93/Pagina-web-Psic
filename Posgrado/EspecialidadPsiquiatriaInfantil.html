@@ -1,137 +1,292 @@
-
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Especialidad en Psiquiatría Infantil y de la Adolescencia</title>
-
+    <title>Especialidad en Psiquiatría Infantil y de la Adolescencia · Departamento de Psiquiatría - UANL</title>
     <link rel="stylesheet" href="../style.css">
 
     <style>
-        .especialidad-container {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 25px;
+        .programa-wrapper {
+            max-width: 1120px;
+            margin: 34px auto 48px;
+            padding: 0 20px;
         }
 
-        .especialidad-header {
-            text-align: center;
-            margin-bottom: 35px;
+        .programa-banner {
+            padding: 34px 38px;
+            background: linear-gradient(135deg, #002b57 0%, #003b73 100%);
+            color: #ffffff;
+            border-bottom: 4px solid #d4a017;
+            border-radius: 16px;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 24px rgba(0, 51, 102, 0.12);
         }
 
-        .especialidad-header h1 {
-            margin-bottom: 15px;
-        }
-
-        .modalidad {
+        .programa-banner-tag {
             display: inline-block;
-            padding: 9px 20px;
-            border-radius: 5px;
-            font-weight: bold;
-            margin: 10px 0;
+            margin-bottom: 10px;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #f8d47c;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: 999px;
+        }
+
+        .programa-banner h1 {
+            margin: 0;
+            color: #ffffff;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.9rem;
+            line-height: 1.28;
+            font-weight: 600;
+        }
+
+        .programa-layout {
+            display: grid;
+            grid-template-columns: 1.6fr 0.9fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .programa-principal {
+            background: #ffffff;
+            padding: 32px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
         }
 
         .seccion-especialidad {
-            margin-bottom: 40px;
+            margin-bottom: 32px;
+            padding-bottom: 26px;
+            border-bottom: 1px solid #e2e8f0;
         }
 
-        .seccion-especialidad h2 {
-            padding-bottom: 12px;
-            border-bottom: 2px solid #888;
-            margin-bottom: 20px;
+        .seccion-especialidad:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
         }
 
-        .seccion-especialidad h3 {
-            margin-top: 25px;
-            margin-bottom: 12px;
+        .programa-principal h2 {
+            margin: 0 0 14px;
+            color: #003366;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.3rem;
         }
 
-        .seccion-especialidad p {
-            line-height: 1.8;
-            text-align: justify;
+        .programa-principal h3 {
+            margin: 20px 0 8px;
+            color: #003366;
+            font-size: 1rem;
         }
 
-        .seccion-especialidad ul {
-            padding-left: 25px;
-            line-height: 1.9;
+        .programa-principal p {
+            margin: 0 0 14px;
+            color: #334e68;
+            font-size: 0.96rem;
+            line-height: 1.75;
         }
 
-        .duracion-card {
-            padding: 20px;
+        .programa-principal ul {
+            margin: 0 0 14px;
+            padding-left: 20px;
+            color: #334e68;
+            font-size: 0.94rem;
+            line-height: 1.7;
+        }
+
+        .programa-principal li {
+            margin-bottom: 6px;
+        }
+
+        /* Sidebar fija */
+        .programa-sidebar {
+            position: sticky;
+            top: 90px;
+            background: #ffffff;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #d4a017;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0, 51, 102, 0.05);
+        }
+
+        .programa-sidebar h3 {
+            margin: 0 0 16px;
+            color: #003366;
+            font-size: 1.05rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .ficha-item {
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .ficha-item:last-of-type {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .ficha-label {
+            display: block;
+            margin-bottom: 4px;
+            color: #627d98;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .ficha-valor {
+            color: #102a43;
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .ficha-valor strong {
+            color: #003366;
+        }
+
+        /* Plan de estudios y buscador */
+        .plan-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .plan-header h2 {
+            margin: 0;
+        }
+
+        .buscador-materias {
+            width: 100%;
+            max-width: 280px;
+            padding: 9px 13px;
+            border: 1px solid #cbd5e1;
             border-radius: 8px;
-            margin: 20px 0;
-            text-align: center;
+            font-size: 0.9rem;
+            box-sizing: border-box;
         }
 
-        .plan-anio {
-            margin-bottom: 35px;
+        .buscador-materias:focus {
+            outline: none;
+            border-color: #003366;
         }
 
         .tabla-plan {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
         }
 
         .tabla-plan th,
         .tabla-plan td {
-            padding: 12px 15px;
+            padding: 11px 12px;
+            border-bottom: 1px solid #e2e8f0;
             text-align: left;
-            border-bottom: 1px solid #ddd;
+            font-size: 0.9rem;
         }
 
         .tabla-plan th {
-            font-weight: bold;
+            background: #f8fafc;
+            color: #003366;
+            font-weight: 700;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 2px solid #003366;
         }
 
-        .tabla-plan td:last-child,
-        .tabla-plan th:last-child {
+        .tabla-plan th:last-child,
+        .tabla-plan td:last-child {
             text-align: center;
-            width: 100px;
+            width: 95px;
         }
 
-        .tabla-plan tbody tr:hover {
-            background-color: rgba(128, 128, 128, 0.12);
+        .tabla-plan td:last-child {
+            font-weight: 700;
+            color: #003366;
         }
 
-        .buscador-materias {
-            width: 100%;
-            max-width: 450px;
-            padding: 12px 15px;
-            margin: 15px 0 20px;
-            border: 1px solid #aaa;
-            border-radius: 6px;
-            font-size: 15px;
+        .tabla-plan tbody tr:not(.semestre-titulo):not(.catalogo-titulo):hover {
+            background: #f8fafc;
+        }
+
+        .tabla-plan .semestre-titulo td,
+        .tabla-plan .catalogo-titulo td {
+            padding-top: 22px;
+            padding-bottom: 8px;
+            color: #003366;
+            font-weight: 700;
+            font-size: 0.96rem;
+            border-bottom: 2px solid #d4a017;
         }
 
         .nota-plan {
             margin-top: 20px;
-            line-height: 1.8;
+            padding: 14px 18px;
+            background: #f8fafc;
+            border-left: 3px solid #d4a017;
+            border-radius: 8px;
         }
 
-        @media (max-width: 650px) {
-            .especialidad-container {
-                padding: 12px;
+        .nota-plan p {
+            margin: 0 0 6px;
+            font-size: 0.86rem;
+            color: #52606d;
+            line-height: 1.55;
+        }
+
+        .nota-plan p:last-child {
+            margin-bottom: 0;
+        }
+
+        .sin-resultados {
+            display: none;
+            margin: 18px 0 0;
+            color: #627d98;
+            font-size: 0.92rem;
+            text-align: center;
+        }
+
+        @media (max-width: 880px) {
+            .programa-layout {
+                grid-template-columns: 1fr;
             }
 
-            .tabla-plan {
-                font-size: 13px;
+            .programa-sidebar {
+                position: static;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .programa-banner {
+                padding: 24px 22px;
             }
 
-            .tabla-plan th,
-            .tabla-plan td {
-                padding: 9px 7px;
+            .programa-banner h1 {
+                font-size: 1.45rem;
+            }
+
+            .programa-principal {
+                padding: 22px 18px;
             }
         }
     </style>
 </head>
 
 <body>
-    <header>
-   <nav aria-label="Navegación principal">
+<header>
+    <nav aria-label="Navegación principal">
         <a href="../Index.html" class="brand">
             <span class="brand-puzzle-logo">
                 <img src="../logo-psiq.jpg" alt="Logos institucionales Departamento de Psiquiatría UANL">
@@ -194,363 +349,237 @@
         </ul>
     </nav>
 </header>
-    
-    <main class="especialidad-container">
 
-
-        <header class="especialidad-header">
-    <h1>Especialidad en Psiquiatría Infantil y de la Adolescencia</h1>
-    <div class="modalidad">Modalidad: Escolarizada</div>
-</header>
-
-
-
-        <section class="seccion-especialidad">
-
-            <h2>Propósito del Programa Educativo</h2>
-
-            <p>
-                El propósito del programa es formar especialistas en Psiquiatría
-                Infantil y de la Adolescencia, con base en el modelo biopsicosocial,
-                teoría de sistemas generales, y los avances recientes en psiquiatría
-                biológica, neurociencias y psicofarmacología.
-
-                Comprometidos con los principios éticos para la atención integral
-                de las personas que acudan a solicitar sus servicios. Que permite
-                obtener bases sólidas y conocimientos de vanguardia con una calidad
-                competitiva internacional con un perfil ético, profesional y científico.
-            </p>
-
-        </section>
-
-
-        <section class="seccion-especialidad">
-
-            <h2>Duración de los Estudios</h2>
-
-            <div class="duracion-card">
-                <h3>2 años</h3>
-                <p>Duración total del programa educativo.</p>
-            </div>
-
-        </section>
-
-
-        <section class="seccion-especialidad">
-
-            <h2>Requisitos de Ingreso</h2>
-
-            <h3>Requisitos Académicos</h3>
-
-            <ul>
-                <li>
-                    Llenar las solicitudes correspondientes de inscripción tanto
-                    en la Subdirección de Estudios de Posgrado y en la Coordinación
-                    General de Educación del Departamento de Psiquiatría.
-                </li>
-            </ul>
-
-
-            <h3>Requisitos Legales</h3>
-
-            <ul>
-                <li>Solicitud de inscripción.</li>
-
-                <li>Kardex expedido por la Facultad de Medicina, original y copia.</li>
-
-                <li>Acta de nacimiento reciente original y copia.</li>
-
-                <li>2 fotos infantil a color.</li>
-
-                <li>Currículum vitae con documentos que lo avalan.</li>
-
-                <li>Constancia de Internamiento de Pregrado.</li>
-
-                <li>Constancia del Servicio Social.</li>
-
-                <li>Copia de Título de Médico Cirujano y Partero y/o Acta de Examen Profesional.</li>
-
-                <li>Copia de Cédula Profesional.</li>
-
-                <li>Aprobación del examen de Selección.</li>
-
-                <li>Aprobación del examen Psicométrico.</li>
-
-                <li>Certificado de Salud Física.</li>
-
-                <li>Constancia del Examen Nacional para Aspirantes a Residencias Médicas.</li>
-
-                <li>Copia de RFC.</li>
-
-                <li>Copia de CURP.</li>
-
-                <li>Copia de la Cartilla del Servicio Militar liberada.</li>
-
-                <li>Copia de NO antecedentes penales.</li>
-
-                <li>
-                    Realizar los pagos correspondientes en la Subdirección de
-                    Estudios de Posgrado y en la Coordinación General de Educación
-                    del Departamento de Psiquiatría.
-                </li>
-
-                <li>
-                    Alumnos egresados de otras Universidades del 1 al 18 y
-                    certificado de secundaria y preparatoria.
-                </li>
-            </ul>
-
-        </section>
-
-
-        <section class="seccion-especialidad">
-
-            <h2>Requisitos de Selección</h2>
-
-            <ul>
-                <li>
-                    Aprobar el procedimiento de Evaluación y selección interno
-                    del Departamento de Psiquiatría. Que consiste en tres
-                    entrevistas clínicas, las cuales cada una es realizada por
-                    diferentes maestros de departamento y la aplicación de pruebas
-                    psicodiagnósticas de personalidad que pudieran representar
-                    una seria interferencia con el ejercicio profesional.
-
-                    Si en este procedimiento el aspirante es rechazado, este
-                    dictamen deberá de ser unánime, estar plenamente justificado
-                    y aprobado por la comisión de Admisión del Departamento.
-
-                    Este dictamen definitivo se envía a la Subdirección de Estudios
-                    de Posgrado, para su ratificación.
-
-                    Los alumnos extranjeros deberán cumplir con las disposiciones
-                    vigentes para estudiantes extranjeros de la República Mexicana
-                    (Examen Nacional para Extranjeros, forma FM9, constancia de
-                    Solvencia Económica, entre otros).
-                </li>
-            </ul>
-
-        </section>
-
-
-        <section class="seccion-especialidad">
-
-            <h2>Requisitos de Egreso</h2>
-
-            <h3>Requisitos Académicos</h3>
-
-            <ul>
-                <li>Acreditar la totalidad de actividades del plan de estudios.</li>
-
-                <li>
-                    Cumplir con todos los requisitos administrativos exigidos
-                    por el Departamento de Escolar y Dirección de la Facultad
-                    de Medicina a través de la Subdirección de Estudios de
-                    Posgrado, y haber efectuado los pagos correspondientes.
-                </li>
-
-                <li>
-                    Presentar el examen escrito de conocimientos de la especialidad
-                    y aprobado con una calificación mínima de 80 puntos sobre una
-                    escala de 0 a 100.
-                </li>
-
-                <li>
-                    Entregar un trabajo de investigación teórico clínico aprobado
-                    por el departamento.
-                </li>
-
-                <li>
-                    Aprobar el examen oral y práctico ante un jurado compuesto
-                    por tres profesores del departamento.
-                </li>
-            </ul>
-
-
-            <h3>Requisitos Legales</h3>
-
-            <ul>
-                <li>
-                    Se debe cumplir con los requisitos que marque la Subdirección
-                    de Estudios de Posgrado de la Facultad de Medicina, el
-                    Departamento de Escolar y de Archivo, la Dirección de Estudios
-                    de Posgrado y el Reglamento General del Sistema de Posgrado
-                    de la UANL.
-                </li>
-            </ul>
-
-
-            <h3>Requisitos Específicos del Programa</h3>
-
-            <ul>
-                <li>Acreditar la totalidad de actividades académicas del plan de estudios.</li>
-
-                <li>
-                    Cumplir con los requisitos administrativos exigidos por el
-                    Departamento Escolar y Dirección de la Facultad de Medicina
-                    a través de la Subdirección de Estudios de Posgrado.
-                </li>
-
-                <li>Haber efectuado los pagos correspondientes.</li>
-            </ul>
-
-        </section>
-
-
-        <section class="seccion-especialidad">
-
-            <h2>Plan de Estudios</h2>
-
-            <p><strong>Duración: 2 años</strong></p>
-
-            <input
-                type="text"
-                id="buscarMateria"
-                class="buscador-materias"
-                placeholder="Buscar una materia..."
-            >
-
-
-            <div class="plan-anio">
-
-                <h3>Primer Año</h3>
-
-                <table class="tabla-plan">
-
+<main class="programa-wrapper">
+    <div class="programa-banner">
+        <span class="programa-banner-tag">Oferta Educativa · Posgrado</span>
+        <h1>Especialidad en Psiquiatría Infantil y de la Adolescencia</h1>
+    </div>
+
+    <div class="programa-layout">
+        <!-- COLUMNA PRINCIPAL -->
+        <div class="programa-principal">
+            <section class="seccion-especialidad">
+                <h2>Propósito del Programa Educativo</h2>
+                <p>
+                    El propósito del programa es formar especialistas en Psiquiatría
+                    Infantil y de la Adolescencia, con base en el modelo biopsicosocial,
+                    teoría de sistemas generales, y los avances recientes en psiquiatría
+                    biológica, neurociencias y psicofarmacología.
+                </p>
+                <p>
+                    Comprometidos con los principios éticos para la atención integral
+                    de las personas que acudan a solicitar sus servicios, permite
+                    obtener bases sólidas y conocimientos de vanguardia con una calidad
+                    competitiva internacional y un perfil ético, profesional y científico.
+                </p>
+            </section>
+
+            <section class="seccion-especialidad">
+                <h2>Requisitos de Ingreso</h2>
+
+                <h3>Requisitos Académicos</h3>
+                <ul>
+                    <li>
+                        Llenar las solicitudes correspondientes de inscripción tanto
+                        en la Subdirección de Estudios de Posgrado y en la Coordinación
+                        General de Educación del Departamento de Psiquiatría.
+                    </li>
+                </ul>
+
+                <h3>Requisitos Legales</h3>
+                <ul>
+                    <li>Solicitud de inscripción.</li>
+                    <li>Kárdex expedido por la Facultad de Medicina, original y copia.</li>
+                    <li>Acta de nacimiento reciente, original y copia.</li>
+                    <li>2 fotografías tamaño infantil a color.</li>
+                    <li>Currículum vitae con documentos que lo avalan.</li>
+                    <li>Constancia de Internado de Pregrado.</li>
+                    <li>Constancia del Servicio Social.</li>
+                    <li>Copia de Título de Médico Cirujano y Partero y/o Acta de Examen Profesional.</li>
+                    <li>Copia de Cédula Profesional.</li>
+                    <li>Aprobación del examen de selección.</li>
+                    <li>Aprobación del examen psicométrico.</li>
+                    <li>Certificado de Salud Física.</li>
+                    <li>Constancia del Examen Nacional para Aspirantes a Residencias Médicas (ENARM).</li>
+                    <li>Copia de RFC.</li>
+                    <li>Copia de CURP.</li>
+                    <li>Copia de la Cartilla del Servicio Militar liberada.</li>
+                    <li>Carta de No Antecedentes Penales.</li>
+                    <li>
+                        Realizar los pagos correspondientes en la Subdirección de
+                        Estudios de Posgrado y en la Coordinación General de Educación
+                        del Departamento de Psiquiatría.
+                    </li>
+                    <li>
+                        Alumnos egresados de otras universidades: cumplir del punto 1 al 18 y presentar certificado de secundaria y preparatoria.
+                    </li>
+                </ul>
+            </section>
+
+            <section class="seccion-especialidad">
+                <h2>Requisitos de Selección</h2>
+                <ul>
+                    <li>
+                        Aprobar el procedimiento de evaluación y selección interno
+                        del Departamento de Psiquiatría, que consiste en tres
+                        entrevistas clínicas realizadas cada una por diferentes maestros
+                        del departamento y la aplicación de pruebas psicodiagnósticas
+                        de personalidad.
+                    </li>
+                    <li>
+                        En caso de rechazo, el dictamen deberá ser unánime, estar plenamente
+                        justificado y aprobado por la Comisión de Admisión del Departamento,
+                        enviándose a la Subdirección de Estudios de Posgrado para su ratificación.
+                    </li>
+                    <li>
+                        Los alumnos extranjeros deberán cumplir con las disposiciones
+                        vigentes para estudiantes extranjeros en la República Mexicana
+                        (Examen Nacional para Extranjeros, forma FM9, constancia de
+                        solvencia económica, entre otros).
+                    </li>
+                </ul>
+            </section>
+
+            <section class="seccion-especialidad">
+                <h2>Requisitos de Egreso</h2>
+
+                <h3>Requisitos Académicos</h3>
+                <ul>
+                    <li>Acreditar la totalidad de actividades del plan de estudios.</li>
+                    <li>
+                        Cumplir con todos los requisitos administrativos exigidos
+                        por el Departamento Escolar y Dirección de la Facultad
+                        de Medicina a través de la Subdirección de Estudios de
+                        Posgrado, y haber efectuado los pagos correspondientes.
+                    </li>
+                    <li>
+                        Presentar el examen escrito de conocimientos de la especialidad
+                        y aprobarlo con una calificación mínima de 80 puntos sobre una
+                        escala de 0 a 100.
+                    </li>
+                    <li>
+                        Entregar un trabajo de investigación teórico-clínico aprobado
+                        por el departamento.
+                    </li>
+                    <li>
+                        Aprobar el examen oral y práctico ante un jurado compuesto
+                        por tres profesores del departamento.
+                    </li>
+                </ul>
+
+                <h3>Requisitos Legales</h3>
+                <ul>
+                    <li>
+                        Cumplir con los requisitos que marque la Subdirección
+                        de Estudios de Posgrado de la Facultad de Medicina, el
+                        Departamento Escolar y de Archivo, la Dirección de Estudios
+                        de Posgrado y el Reglamento General del Sistema de Posgrado
+                        de la UANL.
+                    </li>
+                </ul>
+
+                <h3>Requisitos Específicos del Programa</h3>
+                <ul>
+                    <li>Acreditar la totalidad de actividades académicas del plan de estudios.</li>
+                    <li>
+                        Cumplir con los requisitos administrativos exigidos por el
+                        Departamento Escolar y Dirección de la Facultad de Medicina
+                        a través de la Subdirección de Estudios de Posgrado.
+                    </li>
+                    <li>Haber efectuado los pagos correspondientes.</li>
+                </ul>
+            </section>
+
+            <section class="seccion-especialidad">
+                <div class="plan-header">
+                    <h2>Plan de Estudios</h2>
+                    <input
+                        type="text"
+                        id="buscarMateria"
+                        class="buscador-materias"
+                        placeholder="Buscar unidad de aprendizaje..."
+                        aria-label="Buscar materia del plan de estudios">
+                </div>
+
+                <table class="tabla-plan" id="tablaPlan">
                     <thead>
                         <tr>
                             <th>Unidad de Aprendizaje</th>
                             <th>Horas</th>
                         </tr>
                     </thead>
-
                     <tbody>
-
+                        <tr class="semestre-titulo"><td colspan="2">Primer Año</td></tr>
                         <tr><td>Desarrollo Infantil I</td><td>520</td></tr>
-
                         <tr><td>Psiquiatría de Enlace</td><td>572</td></tr>
-
                         <tr><td>Urgencias Psiquiátricas y Psicofarmacología en Niños y Adolescentes</td><td>520</td></tr>
-
                         <tr><td>Psicoterapia Psicodinámica del Niño y el Adolescente</td><td>520</td></tr>
-
                         <tr><td>Psicoterapias Individuales</td><td>572</td></tr>
-
                         <tr><td>Seminario de Fortalecimiento Académico de Terapias Individuales I</td><td>572</td></tr>
-
                         <tr><td>Evaluación Diagnóstica Infantil</td><td>520</td></tr>
-
                         <tr><td>Psicopatología Infantil y de la Adolescencia</td><td>520</td></tr>
-
                         <tr><td>Neurobioquímica de las Adicciones</td><td>260</td></tr>
-
-                        <tr><td>Seminario de Fortalecimiento Académico de Terapia Grupa Infantil I</td><td>364</td></tr>
-
+                        <tr><td>Seminario de Fortalecimiento Académico de Terapia Grupal Infantil I</td><td>364</td></tr>
                         <tr><td>Seminario de Fortalecimiento Académico de Terapia Familiar I</td><td>520</td></tr>
-
                         <tr><td>Seminario de Tesis</td><td>156</td></tr>
 
-                    </tbody>
-
-                </table>
-
-            </div>
-
-
-            <div class="plan-anio">
-
-                <h3>Segundo Año</h3>
-
-                <table class="tabla-plan">
-
-                    <thead>
-                        <tr>
-                            <th>Unidad de Aprendizaje</th>
-                            <th>Horas</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
+                        <tr class="semestre-titulo"><td colspan="2">Segundo Año</td></tr>
                         <tr><td>Desarrollo Infantil II</td><td>572</td></tr>
-
                         <tr><td>Desarrollo del Adolescente</td><td>572</td></tr>
-
                         <tr><td>Seminario de Fortalecimiento Académico de Terapias Individuales II</td><td>572</td></tr>
-
                         <tr><td>Psicopatología Psicodinámica del Niño y el Adolescente</td><td>676</td></tr>
-
                         <tr><td>Psicoterapia y Neurobiología de las Adicciones</td><td>260</td></tr>
-
                         <tr><td>Psicoterapia de Grupo Infantil</td><td>572</td></tr>
-
                         <tr><td>Seminario de Fortalecimiento Académico de Terapia Grupal Infantil II</td><td>364</td></tr>
-
                         <tr><td>Seminario de Fortalecimiento Académico de Terapia Familiar II</td><td>520</td></tr>
-
                         <tr><td>Psiquiatría Comunitaria en Instituciones y Principios de Administración Funcional en Salud Mental</td><td>364</td></tr>
-
                         <tr><td>Tesis</td><td>156</td></tr>
+                        <tr><td>Libre Elección (Rotación) **</td><td>412</td></tr>
 
-                        <tr><td>Libre Elección (Rotación)</td><td>412</td></tr>
-
+                        <tr class="catalogo-titulo"><td colspan="2">Catálogo de Unidades de Aprendizaje de Libre Elección *</td></tr>
+                        <tr><td>Rotación en otro Departamento o Servicio del Hospital Universitario “Dr. José Eleuterio González”</td><td>—</td></tr>
+                        <tr><td>Rotación en Hospital Nacional</td><td>—</td></tr>
+                        <tr><td>Rotación en Hospital en el Extranjero</td><td>—</td></tr>
                     </tbody>
-
                 </table>
+                <p id="sinResultados" class="sin-resultados">No se encontraron unidades de aprendizaje con ese nombre.</p>
 
+                <div class="nota-plan">
+                    <p><strong>*</strong> Podrán ser revalidadas con créditos UANL.</p>
+                    <p><strong>**</strong> Rotación en otros hospitales nacionales o extranjeros y su duración dependerá de la selección del estudiante.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- COLUMNA LATERAL (FICHA DEL PROGRAMA) -->
+        <aside class="programa-sidebar">
+            <h3>Ficha del Programa</h3>
+
+            <div class="ficha-item">
+                <span class="ficha-label">Duración</span>
+                <span class="ficha-valor"><strong>2 años</strong></span>
             </div>
 
-            <div class="plan-anio">
-
-                <h3>Catálogo de Unidades de Aprendizaje de Libre Elección</h3>
-
-                <table class="tabla-plan">
-
-                    <tbody>
-
-                        <tr>
-                            <td>
-                                Rotación en otro Departamento o Servicio del
-                                Hospital Universitario “Dr. José Eleuterio González”
-                            </td>
-                            <td>—</td>
-                        </tr>
-
-                        <tr>
-                            <td>Rotación en Hospital Nacional</td>
-                            <td>—</td>
-                        </tr>
-
-                        <tr>
-                            <td>Rotación en Hospital en el Extranjero</td>
-                            <td>—</td>
-                        </tr>
-
-                    </tbody>
-
-                </table>
-
+            <div class="ficha-item">
+                <span class="ficha-label">Modalidad</span>
+                <span class="ficha-valor">Escolarizada</span>
             </div>
 
-            <div class="nota-plan">
-
-                <p>
-                    <strong>*</strong> Podrán ser revalidadas con créditos UANL.
-                </p>
-
-                <p>
-                    <strong>**</strong> Rotación en otros Hospitales nacionales
-                    o extranjeros y su duración dependerá de la selección
-                    del estudiante.
-                </p>
-
+            <div class="ficha-item">
+                <span class="ficha-label">Nivel Académico</span>
+                <span class="ficha-valor">Subespecialidad Médica</span>
             </div>
 
-        </section>
+            <div class="ficha-item">
+                <span class="ficha-label">Título que otorga</span>
+                <span class="ficha-valor">Especialista en Psiquiatría Infantil y de la Adolescencia</span>
+            </div>
+        </aside>
+    </div>
+</main>
 
-    </main>
-
-    <footer class="site-footer">
+<footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-brand">
             <img src="../cintillo.png" alt="Logos institucionales UANL, Hospital Universitario y Departamento de Psiquiatría" class="footer-logo">
@@ -578,11 +607,36 @@
 </footer>
 
 <script>
+    // Cierre de submenús al hacer clic fuera
     const menus = document.querySelectorAll('nav details');
     document.addEventListener('click', (e) => {
         menus.forEach((m) => {
             if (!m.contains(e.target)) m.removeAttribute('open');
         });
+    });
+
+    // Filtro en tiempo real del Plan de Estudios
+    const inputBuscar = document.getElementById('buscarMateria');
+    const filasPlan = document.querySelectorAll('#tablaPlan tbody tr');
+    const msgSinResultados = document.getElementById('sinResultados');
+
+    inputBuscar.addEventListener('input', () => {
+        const termino = inputBuscar.value.toLowerCase().trim();
+        let visibles = 0;
+
+        filasPlan.forEach((fila) => {
+            const esEncabezado = fila.classList.contains('semestre-titulo') || fila.classList.contains('catalogo-titulo');
+            if (esEncabezado) {
+                fila.style.display = termino === '' ? '' : 'none';
+                return;
+            }
+            const texto = fila.textContent.toLowerCase();
+            const coincide = texto.includes(termino);
+            fila.style.display = coincide ? '' : 'none';
+            if (coincide) visibles++;
+        });
+
+        msgSinResultados.style.display = visibles === 0 ? 'block' : 'none';
     });
 </script>
 </body>

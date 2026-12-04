@@ -5,6 +5,202 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coordinaciones · Departamento de Psiquiatría - UANL</title>
     <link rel="stylesheet" href="../style.css">
+
+    <style>
+        main.pagina-interior {
+            padding-top: 34px;
+        }
+
+        #coordinaciones .tarjeta-etiqueta {
+            display: inline-block;
+            margin-top: 4px;
+            margin-bottom: 10px;
+        }
+
+        .coord-hero-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 24px 28px;
+            margin: 22px 0 30px;
+            background: linear-gradient(135deg, #002b57 0%, #003b73 100%);
+            color: #ffffff;
+            border-bottom: 4px solid var(--dorado, #d4a017);
+            border-radius: 16px;
+            box-shadow: 0 10px 24px rgba(0, 51, 102, 0.14);
+        }
+
+        .coord-hero-info {
+            max-width: 620px;
+        }
+
+        .coord-hero-info span {
+            display: block;
+            margin-bottom: 4px;
+            color: #f8d47c;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .coord-hero-info strong {
+            display: block;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.25rem;
+            color: #ffffff;
+            margin-bottom: 4px;
+        }
+
+        .coord-hero-info small {
+            color: #cbd5e1;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            display: block;
+        }
+
+        .stat-mini {
+            padding: 10px 18px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-mini strong {
+            display: block;
+            font-size: 1.25rem;
+            color: #f8d47c;
+            line-height: 1.1;
+        }
+
+        .stat-mini span {
+            font-size: 0.75rem;
+            color: #e2e8f0;
+        }
+
+        .dir-controles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--dorado, #d4a017);
+        }
+
+        .subtitulo-bloque {
+            margin: 0;
+            color: var(--azul, #003366);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.24rem;
+        }
+
+        .dir-buscador {
+            width: 100%;
+            max-width: 300px;
+            padding: 9px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+        }
+
+        .dir-buscador:focus {
+            outline: none;
+            border-color: var(--azul, #003366);
+        }
+
+        .coord-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+
+        .coord-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            padding: 12px 18px;
+            background: #ebf0f5;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            transition: border-color 150ms ease, background-color 150ms ease;
+        }
+
+        .coord-card:hover {
+            background: #e2e8f0;
+            border-color: #94a3b8;
+        }
+
+        .coord-persona {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .coord-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: #ffffff;
+            color: var(--azul, #003366);
+            font-size: 0.82rem;
+            font-weight: 700;
+            border: 1px solid var(--borde, #d9e2ec);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .coord-area {
+            margin: 0;
+            color: #102a43;
+            font-size: 0.94rem;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .coord-badge {
+            padding: 5px 13px;
+            background: #e6f0fa;
+            color: #003366;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .sin-resultados {
+            display: none;
+            padding: 28px;
+            color: var(--texto-suave, #52606d);
+            font-size: 0.95rem;
+            text-align: center;
+            background: #f8fafc;
+            border-radius: 12px;
+            margin-top: 16px;
+        }
+
+        @media (max-width: 680px) {
+            .coord-card {
+                flex-wrap: wrap;
+            }
+            .coord-badge {
+                margin-left: 52px;
+            }
+            .dir-buscador {
+                max-width: 100%;
+            }
+        }
+    </style>
 </head>
 <body>
 <header>
@@ -80,82 +276,135 @@
             Titulares responsables de las áreas académicas, clínicas, asistenciales y de gestión del Departamento de Psiquiatría.
         </p>
 
-        <!-- BLOQUE 1: ÁREA ACADÉMICA Y DE INVESTIGACIÓN -->
-        <h2 class="subtitulo-area">Enseñanza, Posgrado e Investigación</h2>
-        <div class="grid-3">
-            <article class="card-institucional">
-                <h3>Jefatura de Enseñanza y Coordinación de Posgrado</h3>
-                <p><strong>Dr. Alfredo Cuellar Barboza</strong></p>
+        <div class="coord-hero-card">
+            <div class="coord-hero-info">
+                <span>Organización Departamental</span>
+                <strong>Directorio de Coordinaciones</strong>
+                <small>Articulación entre docencia de pregrado y posgrado, investigación clínica, atención hospitalaria y mejora continua.</small>
+            </div>
+            <div class="stat-mini">
+                <strong>13</strong>
+                <span>Coordinaciones</span>
+            </div>
+        </div>
+
+        <div class="dir-controles">
+            <h2 class="subtitulo-bloque">Titulares por Área</h2>
+            <input
+                type="text"
+                id="buscarCoord"
+                class="dir-buscador"
+                placeholder="Buscar coordinación o titular..."
+                aria-label="Buscar coordinación o titular">
+        </div>
+
+        <div class="coord-grid" id="gridCoordinaciones">
+            <article class="coord-card">
+                <div class="coord-persona">
+                    <div class="coord-avatar" aria-hidden="true">AC</div>
+                    <h3 class="coord-area">Jefatura de Enseñanza y Coordinación de Posgrado</h3>
+                </div>
+                <span class="coord-badge">Dr. Alfredo Cuellar Barboza</span>
             </article>
 
-            <article class="card-institucional">
-                <h3>Coordinador de Pregrado</h3>
-                <p><strong>Dr. José Antonio López Rangel</strong></p>
+            <article class="coord-card">
+                <div class="coord-persona">
+                    <div class="coord-avatar" aria-hidden="true">JL</div>
+                    <h3 class="coord-area">Coordinador de Pregrado</h3>
+                </div>
+                <span class="coord-badge">Dr. José Antonio López Rangel</span>
             </article>
 
-            <article class="card-institucional">
-                <h3>Coordinación de Investigación</h3>
-                <p><strong>Dr. Erasmo Saucedo Uribe</strong></p>
+            <article class="coord-card">
+                <div class="coord-persona">
+                    <div class="coord-avatar" aria-hidden="true">ES</div>
+                    <h3 class="coord-area">Coordinación de Investigación</h3>
+                </div>
+                <span class="coord-badge">Dr. Erasmo Saucedo Uribe</span>
             </article>
 
-            <article class="card-institucional">
-                <h3>Coordinadora de la Maestría de Grupo Pareja y Familia</h3>
-                <p><strong>Lic. Verónica Flores Treviño</strong></p>
+            <article class="coord-card">
+                <div class="coord-persona">
+                    <div class="coord-avatar" aria-hidden="true">MG</div>
+                    <h3 class="coord-area">Coordinación de Consulta Externa</h3>
+                </div>
+                <span class="coord-badge">Dr. Manuel Andrés Gardea Resendez</span>
             </article>
 
-            <article class="card-institucional">
-                <h3>Coordinación de Educación Continua</h3>
-                <p><strong>Lic. Daniela Haydé Romero Guerra</strong></p>
+            <article class="coord-card">
+                <div class="coord-persona">
+                    <div class="coord-avatar" aria-hidden="true">GM</div>
+                    <h3 class="coord-area">Coordinación de Servicios Clínicos y Hospitalarios Adultos</h3>
+                </div>
+                <span class="coord-badge">Dr. Guillermo Medina Vidales</span>
+            </article>
+
+            <article class="coord-card">
+                <div class="coord-persona">
+                    <div class="coord-avatar" aria-hidden="true">RL</div>
+                    <h3 class="coord-area">Coordinación de Psiquiatria de Enlace y Urgencias</h3>
+                </div>
+                <span class="coord-badge">Dr. Rolando de León Luévano</span>
+            </article>
+
+            <article class="coord-card">
+                <div class="coord-persona">
+                    <div class="coord-avatar" aria-hidden="true">DE</div>
+                    <h3 class="coord-area">Coordinación de Psicología</h3>
+                </div>
+                <span class="coord-badge">Dra. Daniela Escobedo Belloc</span>
+            </article>
+
+            <article class="coord-card">
+                <div class="coord-persona">
+                    <div class="coord-avatar" aria-hidden="true">JT</div>
+                    <h3 class="coord-area">Coordinación de Psiquiatría Infantil y de la Adolescencia</h3>
+                </div>
+                <span class="coord-badge">Dr. Jaime O. Treviño Treviño</span>
+            </article>
+
+            <article class="coord-card">
+                <div class="coord-persona">
+                    <div class="coord-avatar" aria-hidden="true">VF</div>
+                    <h3 class="coord-area">Coordinadora de la Maestría de Grupo Pareja y Familia</h3>
+                </div>
+                <span class="coord-badge">Lic. Verónica Flores Treviño</span>
+            </article>
+
+            <article class="coord-card">
+                <div class="coord-persona">
+                    <div class="coord-avatar" aria-hidden="true">OK</div>
+                    <h3 class="coord-area">Coordinación de Inovación Crecimiento y Calidad</h3>
+                </div>
+                <span class="coord-badge">Dr. Omar Kawas Valle</span>
+            </article>
+
+            <article class="coord-card">
+                <div class="coord-persona">
+                    <div class="coord-avatar" aria-hidden="true">DR</div>
+                    <h3 class="coord-area">Coordinación de Educación Continua</h3>
+                </div>
+                <span class="coord-badge">Lic. Daniela Haydé Romero Guerra</span>
+            </article>
+
+            <article class="coord-card">
+                <div class="coord-persona">
+                    <div class="coord-avatar" aria-hidden="true">GP</div>
+                    <h3 class="coord-area">Coordinador de Enfermería</h3>
+                </div>
+                <span class="coord-badge">Lic. Gabriel Prieto Barrón</span>
+            </article>
+
+            <article class="coord-card">
+                <div class="coord-persona">
+                    <div class="coord-avatar" aria-hidden="true">JA</div>
+                    <h3 class="coord-area">Coordinador del CAT</h3>
+                </div>
+                <span class="coord-badge">Dr. José Raúl Álvarez Carrillo</span>
             </article>
         </div>
 
-        <!-- BLOQUE 2: ÁREA CLÍNICA Y ASISTENCIAL -->
-        <h2 class="subtitulo-area">Servicios Clínicos y Asistenciales</h2>
-        <div class="grid-3">
-            <article class="card-institucional">
-                <h3>Coordinación de Consulta Externa</h3>
-                <p><strong>Dr. Manuel Andrés Gardea Resendez</strong></p>
-            </article>
-
-            <article class="card-institucional">
-                <h3>Coordinación de Servicios Clínicos y Hospitalarios Adultos</h3>
-                <p><strong>Dr. Guillermo Medina Vidales</strong></p>
-            </article>
-
-            <article class="card-institucional">
-                <h3>Coordinación de Psiquiatría de Enlace y Urgencias</h3>
-                <p><strong>Dr. Rolando de León Luévano</strong></p>
-            </article>
-
-            <article class="card-institucional">
-                <h3>Coordinación de Psiquiatría Infantil y de la Adolescencia</h3>
-                <p><strong>Dr. Jaime O. Treviño Treviño</strong></p>
-            </article>
-
-            <article class="card-institucional">
-                <h3>Coordinación de Psicología</h3>
-                <p><strong>Dra. Daniela Escobedo Belloc</strong></p>
-            </article>
-
-            <article class="card-institucional">
-                <h3>Coordinador del CAT</h3>
-                <p><strong>Dr. José Raúl Álvarez Carrillo</strong></p>
-            </article>
-        </div>
-
-        <!-- BLOQUE 3: GESTIÓN, ENFERMERÍA Y CALIDAD -->
-        <h2 class="subtitulo-area">Gestión, Enfermería y Calidad</h2>
-        <div class="grid-2">
-            <article class="card-institucional">
-                <h3>Coordinación de Innovación, Crecimiento y Calidad</h3>
-                <p><strong>Dr. Omar Kawas Valle</strong></p>
-            </article>
-
-            <article class="card-institucional">
-                <h3>Coordinador de Enfermería</h3>
-                <p><strong>Lic. Gabriel Prieto Barrón</strong></p>
-            </article>
-        </div>
+        <p id="sinResultados" class="sin-resultados">No se encontraron coordinaciones o titulares con ese criterio de búsqueda.</p>
     </section>
 </main>
 
@@ -192,6 +441,27 @@
         menus.forEach((m) => {
             if (!m.contains(e.target)) m.removeAttribute('open');
         });
+    });
+
+    const buscador = document.getElementById('buscarCoord');
+    const tarjetas = document.querySelectorAll('#gridCoordinaciones .coord-card');
+    const sinResultados = document.getElementById('sinResultados');
+
+    function normalizar(texto) {
+        return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    buscador.addEventListener('input', () => {
+        const termino = normalizar(buscador.value.trim());
+        let visibles = 0;
+
+        tarjetas.forEach((card) => {
+            const coincide = normalizar(card.textContent).includes(termino);
+            card.style.display = coincide ? '' : 'none';
+            if (coincide) visibles++;
+        });
+
+        sinResultados.style.display = visibles === 0 ? 'block' : 'none';
     });
 </script>
 </body>

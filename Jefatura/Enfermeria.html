@@ -1,13 +1,202 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <title>Enfermería</title>
-  <link rel="stylesheet" href="../style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enfermería · Departamento de Psiquiatría - UANL</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .enf-hero-coord {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+            padding: 22px 26px;
+            margin: 22px 0 28px;
+            background: linear-gradient(135deg, #002b57 0%, #003b73 100%);
+            color: #ffffff;
+            border-bottom: 4px solid var(--dorado, #d4a017);
+            border-radius: 16px;
+            box-shadow: 0 10px 24px rgba(0, 51, 102, 0.14);
+        }
+
+        .enf-hero-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 54px;
+            height: 54px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #f8d47c;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: 2px solid #f8d47c;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .enf-hero-info span {
+            display: block;
+            margin-bottom: 4px;
+            color: #f8d47c;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .enf-hero-info strong {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.22rem;
+        }
+
+        .dir-controles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+
+        .dir-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .dir-tab {
+            padding: 8px 14px;
+            background: var(--fondo, #f5f7fa);
+            color: var(--azul, #003366);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid var(--borde, #d9e2ec);
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 150ms ease;
+        }
+
+        .dir-tab:hover {
+            border-color: var(--azul, #003366);
+        }
+
+        .dir-tab.activo {
+            background: var(--azul, #003366);
+            color: #ffffff;
+            border-color: var(--azul, #003366);
+        }
+
+        .dir-buscador {
+            width: 100%;
+            max-width: 280px;
+            padding: 9px 14px;
+            border: 1px solid var(--borde, #d9e2ec);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+        }
+
+        .dir-buscador:focus {
+            outline: none;
+            border-color: var(--azul, #003366);
+        }
+
+        .dir-lista {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+    .dir-fila {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #ebf0f5;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.dir-fila:hover {
+    background: #e2e8f0;
+    border-color: #94a3b8;
+}
+
+        .dir-persona {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+.dir-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    background: #ffffff;
+    color: var(--azul, #003366);
+    font-size: 0.82rem;
+    font-weight: 700;
+    border: 1px solid var(--borde, #d9e2ec);
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+        .dir-nombre {
+            color: #102a43;
+            font-size: 0.93rem;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .dir-badge {
+            padding: 4px 10px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .badge-lic {
+            background: #e6f0fa;
+            color: #003366;
+        }
+
+        .badge-gen {
+            background: #fef6e0;
+            color: #8a6300;
+        }
+
+        .badge-tec {
+            background: #edf2f7;
+            color: #334e68;
+        }
+
+        .sin-resultados {
+            display: none;
+            padding: 24px;
+            color: var(--texto-suave, #52606d);
+            text-align: center;
+        }
+
+        @media (max-width: 820px) {
+            .dir-lista {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-      <header>
-   <nav aria-label="Navegación principal">
+<header>
+    <nav aria-label="Navegación principal">
         <a href="../Index.html" class="brand">
             <span class="brand-puzzle-logo">
                 <img src="../logo-psiq.jpg" alt="Logos institucionales Departamento de Psiquiatría UANL">
@@ -71,40 +260,253 @@
     </nav>
 </header>
 
-  <section id="enfermeria">
-    <h2>Enfermería</h2>
-    <ul>
-      <li>Lic. en Enf. Gabriel Prieto Barrón, Coordinador de Enfermería</li>
-      <li>Lic. en Enf. SanJuana Gpe Hernández Aguilar</li>
-      <li>Lic. en Enf. Leticia Aguiñaga Elizondo</li>
-      <li>Lic. en Enf. Marisol Martínez Rosales</li>
-      <li>Lic. en Enf. Rosa Nelly Ruiz Hernández</li>
-      <li>Lic. en Enf. María del Carmen Hernández Julio</li>
-      <li>Lic. en Enf. Angélica Ramírez Martínez</li>
-      <li>Lic. en Enf. María Isabel Castro Montoya</li>
-      <li>Lic. en Enf. Martha Lilia García González</li>
-      <li>Lic. en Enf. Erick Fabián Uribe Sandoval</li>
-      <li>Lic. en Enf. Cynthia Máyela Palacios Ochoa</li>
-      <li>Lic. en Enf. Yolanda Graciela Gallegos Arévalo</li>
-      <li>Lic. en Enf. Teresa de Jesús Sánchez Enríquez</li>
-      <li>Lic. en Enf. Mariangely Amairami Alvarado Lemus</li>
-      <li>Lic. en Enf. Vanessa Sarai Ponce Mancilla</li>
-      <li>Lic. en Enf. Ana Karen Vidales Flores</li>
-      <li>Enf. General Mireya Méndez Rodríguez</li>
-      <li>Enf. General Cindy E. Rodríguez Becerra</li>
-      <li>Enf. General Amanda Yara Capristan Becerra</li>
-      <li>Enf. General Zulema Sarai Tovar Corpus</li>
-      <li>Enf. General Diana Cabriales Coronado</li>
-      <li>Enf. General Sandy Melina Bautista Rivera</li>
-      <li>Enf. General Tanya Gpe. Morales Mixtega</li>
-      <li>Enf. General Elizabeth Maldonado Coronado</li>
-      <li>Enf. General Thelma Guadalupe Granja Chavarria</li>
-      <li>Tec en Enf. Ana Lilia Torres Cervantes</li>
-      <li>Tec en Enf. Jesús Enrique Beltrán Rojas</li>
-    </ul>
-  </section>
+<main class="pagina-interior">
+    <section class="contenido-pagina" id="enfermeria">
+        <span class="tarjeta-etiqueta">Equipo Asistencial</span>
+        <h1>Enfermería</h1>
+        <p class="seccion-intro">
+            Personal de enfermería especializado en la atención hospitalaria, ambulatoria y el cuidado integral de la salud mental.
+        </p>
 
-      <footer class="site-footer">
+        <div class="enf-hero-coord">
+            <div class="enf-hero-avatar" aria-hidden="true">GP</div>
+            <div class="enf-hero-info">
+                <span>Coordinador de Enfermería</span>
+                <strong>Lic. en Enf. Gabriel Prieto Barrón</strong>
+            </div>
+        </div>
+
+        <div class="dir-controles">
+            <div class="dir-tabs" role="tablist" aria-label="Filtrar por categoría">
+                <button type="button" class="dir-tab activo" data-filtro="todos">Todos (26)</button>
+                <button type="button" class="dir-tab" data-filtro="lic">Licenciados (15)</button>
+                <button type="button" class="dir-tab" data-filtro="gen">Enf. General (9)</button>
+                <button type="button" class="dir-tab" data-filtro="tec">Técnicos (2)</button>
+            </div>
+
+            <input
+                type="text"
+                id="buscarDir"
+                class="dir-buscador"
+                placeholder="Buscar por nombre..."
+                aria-label="Buscar integrante de enfermería">
+        </div>
+
+        <div class="dir-lista" id="listaDirectorio">
+            <div class="dir-fila" data-cat="lic">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">SH</span>
+                    <span class="dir-nombre">SanJuana Gpe Hernández Aguilar</span>
+                </div>
+                <span class="dir-badge badge-lic">Lic. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="lic">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">LA</span>
+                    <span class="dir-nombre">Leticia Aguiñaga Elizondo</span>
+                </div>
+                <span class="dir-badge badge-lic">Lic. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="lic">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">MM</span>
+                    <span class="dir-nombre">Marisol Martínez Rosales</span>
+                </div>
+                <span class="dir-badge badge-lic">Lic. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="lic">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">RR</span>
+                    <span class="dir-nombre">Rosa Nelly Ruiz Hernández</span>
+                </div>
+                <span class="dir-badge badge-lic">Lic. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="lic">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">MH</span>
+                    <span class="dir-nombre">María del Carmen Hernández Julio</span>
+                </div>
+                <span class="dir-badge badge-lic">Lic. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="lic">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">AR</span>
+                    <span class="dir-nombre">Angélica Ramírez Martínez</span>
+                </div>
+                <span class="dir-badge badge-lic">Lic. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="lic">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">MC</span>
+                    <span class="dir-nombre">María Isabel Castro Montoya</span>
+                </div>
+                <span class="dir-badge badge-lic">Lic. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="lic">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">MG</span>
+                    <span class="dir-nombre">Martha Lilia García González</span>
+                </div>
+                <span class="dir-badge badge-lic">Lic. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="lic">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">EU</span>
+                    <span class="dir-nombre">Erick Fabián Uribe Sandoval</span>
+                </div>
+                <span class="dir-badge badge-lic">Lic. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="lic">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">CP</span>
+                    <span class="dir-nombre">Cynthia Máyela Palacios Ochoa</span>
+                </div>
+                <span class="dir-badge badge-lic">Lic. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="lic">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">YG</span>
+                    <span class="dir-nombre">Yolanda Graciela Gallegos Arévalo</span>
+                </div>
+                <span class="dir-badge badge-lic">Lic. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="lic">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">TS</span>
+                    <span class="dir-nombre">Teresa de Jesús Sánchez Enríquez</span>
+                </div>
+                <span class="dir-badge badge-lic">Lic. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="lic">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">MA</span>
+                    <span class="dir-nombre">Mariangely Amairami Alvarado Lemus</span>
+                </div>
+                <span class="dir-badge badge-lic">Lic. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="lic">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">VP</span>
+                    <span class="dir-nombre">Vanessa Sarai Ponce Mancilla</span>
+                </div>
+                <span class="dir-badge badge-lic">Lic. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="lic">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">AV</span>
+                    <span class="dir-nombre">Ana Karen Vidales Flores</span>
+                </div>
+                <span class="dir-badge badge-lic">Lic. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="gen">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">MM</span>
+                    <span class="dir-nombre">Mireya Méndez Rodríguez</span>
+                </div>
+                <span class="dir-badge badge-gen">Enf. General</span>
+            </div>
+
+            <div class="dir-fila" data-cat="gen">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">CR</span>
+                    <span class="dir-nombre">Cindy E. Rodríguez Becerra</span>
+                </div>
+                <span class="dir-badge badge-gen">Enf. General</span>
+            </div>
+
+            <div class="dir-fila" data-cat="gen">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">AC</span>
+                    <span class="dir-nombre">Amanda Yara Capristan Becerra</span>
+                </div>
+                <span class="dir-badge badge-gen">Enf. General</span>
+            </div>
+
+            <div class="dir-fila" data-cat="gen">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">ZT</span>
+                    <span class="dir-nombre">Zulema Sarai Tovar Corpus</span>
+                </div>
+                <span class="dir-badge badge-gen">Enf. General</span>
+            </div>
+
+            <div class="dir-fila" data-cat="gen">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">DC</span>
+                    <span class="dir-nombre">Diana Cabriales Coronado</span>
+                </div>
+                <span class="dir-badge badge-gen">Enf. General</span>
+            </div>
+
+            <div class="dir-fila" data-cat="gen">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">SB</span>
+                    <span class="dir-nombre">Sandy Melina Bautista Rivera</span>
+                </div>
+                <span class="dir-badge badge-gen">Enf. General</span>
+            </div>
+
+            <div class="dir-fila" data-cat="gen">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">TM</span>
+                    <span class="dir-nombre">Tanya Gpe. Morales Mixtega</span>
+                </div>
+                <span class="dir-badge badge-gen">Enf. General</span>
+            </div>
+
+            <div class="dir-fila" data-cat="gen">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">EM</span>
+                    <span class="dir-nombre">Elizabeth Maldonado Coronado</span>
+                </div>
+                <span class="dir-badge badge-gen">Enf. General</span>
+            </div>
+
+            <div class="dir-fila" data-cat="gen">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">TG</span>
+                    <span class="dir-nombre">Thelma Guadalupe Granja Chavarria</span>
+                </div>
+                <span class="dir-badge badge-gen">Enf. General</span>
+            </div>
+
+            <div class="dir-fila" data-cat="tec">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">AT</span>
+                    <span class="dir-nombre">Ana Lilia Torres Cervantes</span>
+                </div>
+                <span class="dir-badge badge-tec">Téc. Enf.</span>
+            </div>
+
+            <div class="dir-fila" data-cat="tec">
+                <div class="dir-persona">
+                    <span class="dir-avatar" aria-hidden="true">JB</span>
+                    <span class="dir-nombre">Jesús Enrique Beltrán Rojas</span>
+                </div>
+                <span class="dir-badge badge-tec">Téc. Enf.</span>
+            </div>
+        </div>
+
+        <p class="sin-resultados" id="sinResultados">No se encontraron integrantes con ese criterio.</p>
+    </section>
+</main>
+
+<footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-brand">
             <img src="../cintillo.png" alt="Logos institucionales UANL, Hospital Universitario y Departamento de Psiquiatría" class="footer-logo">
@@ -138,6 +540,44 @@
             if (!m.contains(e.target)) m.removeAttribute('open');
         });
     });
+
+    const tabs = document.querySelectorAll('.dir-tab');
+    const filas = document.querySelectorAll('.dir-fila');
+    const buscador = document.getElementById('buscarDir');
+    const sinResultados = document.getElementById('sinResultados');
+    let categoriaActual = 'todos';
+
+    function filtrarDirectorio() {
+        const texto = buscador.value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+        let visibles = 0;
+
+        filas.forEach((fila) => {
+            const cat = fila.dataset.cat;
+            const nombre = fila.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            const coincideCat = categoriaActual === 'todos' || cat === categoriaActual;
+            const coincideTexto = nombre.includes(texto);
+
+            if (coincideCat && coincideTexto) {
+                fila.style.display = '';
+                visibles++;
+            } else {
+                fila.style.display = 'none';
+            }
+        });
+
+        sinResultados.style.display = visibles === 0 ? 'block' : 'none';
+    }
+
+    tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            tabs.forEach((t) => t.classList.remove('activo'));
+            tab.classList.add('activo');
+            categoriaActual = tab.dataset.filtro;
+            filtrarDirectorio();
+        });
+    });
+
+    buscador.addEventListener('input', filtrarDirectorio);
 </script>
 </body>
 </html>

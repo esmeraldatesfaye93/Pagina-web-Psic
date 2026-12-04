@@ -1,14 +1,134 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Organigrama</title>
-  <link rel="stylesheet" href="../style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organigrama · Departamento de Psiquiatría - UANL</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        .organigrama-contenedor {
+            margin-top: 28px;
+            padding: 28px 20px;
+            background: var(--fondo, #f5f7fa);
+            border: 1px solid var(--borde, #d9e2ec);
+            border-radius: 16px;
+        }
+
+        .org-nivel-jefatura {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .org-nodo-principal {
+            width: 100%;
+            max-width: 420px;
+            padding: 20px 24px;
+            background: linear-gradient(135deg, #002b57 0%, #003b73 100%);
+            color: #ffffff;
+            text-align: center;
+            border-bottom: 4px solid var(--dorado, #d4a017);
+            border-radius: 14px;
+            box-shadow: 0 8px 20px rgba(0, 51, 102, 0.14);
+        }
+
+        .org-nodo-principal .org-cargo {
+            display: block;
+            margin-bottom: 6px;
+            color: #f8d47c;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .org-nodo-principal strong {
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.15rem;
+        }
+
+        .org-linea-vertical {
+            width: 2px;
+            height: 28px;
+            background: var(--dorado, #d4a017);
+        }
+
+        .org-ramas-grid {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            padding-top: 24px;
+            border-top: 2px solid var(--dorado, #d4a017);
+        }
+
+        .org-rama {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .org-rama::before {
+            content: "";
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            width: 2px;
+            height: 24px;
+            background: var(--dorado, #d4a017);
+            transform: translateX(-50%);
+        }
+
+        .org-rama-titulo {
+            padding: 12px 14px;
+            background: var(--azul, #003366);
+            color: #ffffff;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border-radius: 10px;
+        }
+
+        .org-nodo {
+            padding: 14px 16px;
+            background: #ffffff;
+            border: 1px solid var(--borde, #d9e2ec);
+            border-left: 4px solid var(--dorado, #d4a017);
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 51, 102, 0.04);
+        }
+
+        .org-nodo h3 {
+            margin: 0 0 4px;
+            color: var(--azul, #003366);
+            font-size: 0.9rem;
+            line-height: 1.35;
+        }
+
+        .org-nodo p {
+            margin: 0;
+            color: var(--texto-suave, #52606d);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 900px) {
+            .org-ramas-grid {
+                grid-template-columns: 1fr;
+                border-top: none;
+                padding-top: 0;
+            }
+
+            .org-rama::before {
+                display: none;
+            }
+        }
+    </style>
 </head>
 <body>
-      <header>
-   <nav aria-label="Navegación principal">
+<header>
+    <nav aria-label="Navegación principal">
         <a href="../Index.html" class="brand">
             <span class="brand-puzzle-logo">
                 <img src="../logo-psiq.jpg" alt="Logos institucionales Departamento de Psiquiatría UANL">
@@ -71,14 +191,97 @@
         </ul>
     </nav>
 </header>
-    
-  <main class="pagina-interior">
-    <section class="contenido-pagina" id="organigrama">
-      <h1>Organigrama</h1>
-    </section>
-  </main>
 
-  <footer class="site-footer">
+<main class="pagina-interior">
+    <section class="contenido-pagina" id="organigrama">
+        <span class="tarjeta-etiqueta">Estructura Jerárquica</span>
+        <h1>Organigrama</h1>
+        <p class="seccion-intro">
+            Distribución directiva, académica y asistencial del Departamento de Psiquiatría del Hospital Universitario “Dr. José Eleuterio González”.
+        </p>
+
+        <div class="organigrama-contenedor">
+            <div class="org-nivel-jefatura">
+                <div class="org-nodo-principal">
+                    <span class="org-cargo">Jefatura del Departamento de Psiquiatría</span>
+                    <strong>Dr. Stefan M. Fernández Zambrano</strong>
+                </div>
+                <div class="org-linea-vertical" aria-hidden="true"></div>
+            </div>
+
+            <div class="org-ramas-grid">
+                <div class="org-rama">
+                    <div class="org-rama-titulo">Enseñanza, Posgrado e Investigación</div>
+
+                    <div class="org-nodo">
+                        <h3>Jefatura de Enseñanza y Coordinación de Posgrado</h3>
+                        <p>Dr. Alfredo Cuellar Barboza</p>
+                    </div>
+                    <div class="org-nodo">
+                        <h3>Coordinación de Pregrado</h3>
+                        <p>Dr. José Antonio López Rangel</p>
+                    </div>
+                    <div class="org-nodo">
+                        <h3>Coordinación de Investigación</h3>
+                        <p>Dr. Erasmo Saucedo Uribe</p>
+                    </div>
+                    <div class="org-nodo">
+                        <h3>Maestría de Grupo, Pareja y Familia</h3>
+                        <p>Lic. Verónica Flores Treviño</p>
+                    </div>
+                    <div class="org-nodo">
+                        <h3>Coordinación de Educación Continua</h3>
+                        <p>Lic. Daniela Haydé Romero Guerra</p>
+                    </div>
+                </div>
+
+                <div class="org-rama">
+                    <div class="org-rama-titulo">Servicios Clínicos y Asistenciales</div>
+
+                    <div class="org-nodo">
+                        <h3>Coordinación de Consulta Externa</h3>
+                        <p>Dr. Manuel Andrés Gardea Resendez</p>
+                    </div>
+                    <div class="org-nodo">
+                        <h3>Servicios Clínicos y Hospitalarios Adultos</h3>
+                        <p>Dr. Guillermo Medina Vidales</p>
+                    </div>
+                    <div class="org-nodo">
+                        <h3>Psiquiatría de Enlace y Urgencias</h3>
+                        <p>Dr. Rolando de León Luévano</p>
+                    </div>
+                    <div class="org-nodo">
+                        <h3>Psiquiatría Infantil y de la Adolescencia</h3>
+                        <p>Dr. Jaime O. Treviño Treviño</p>
+                    </div>
+                    <div class="org-nodo">
+                        <h3>Coordinación de Psicología</h3>
+                        <p>Dra. Daniela Escobedo Belloc</p>
+                    </div>
+                    <div class="org-nodo">
+                        <h3>Coordinación del CAT</h3>
+                        <p>Dr. José Raúl Álvarez Carrillo</p>
+                    </div>
+                </div>
+
+                <div class="org-rama">
+                    <div class="org-rama-titulo">Gestión, Calidad y Enfermería</div>
+
+                    <div class="org-nodo">
+                        <h3>Innovación, Crecimiento y Calidad</h3>
+                        <p>Dr. Omar Kawas Valle</p>
+                    </div>
+                    <div class="org-nodo">
+                        <h3>Coordinación de Enfermería</h3>
+                        <p>Lic. Gabriel Prieto Barrón</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-brand">
             <img src="../cintillo.png" alt="Logos institucionales UANL, Hospital Universitario y Departamento de Psiquiatría" class="footer-logo">
@@ -113,6 +316,5 @@
         });
     });
 </script>
-</body>
 </body>
 </html>

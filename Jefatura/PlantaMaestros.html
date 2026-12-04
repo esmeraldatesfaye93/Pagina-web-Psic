@@ -5,6 +5,289 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Planta de Maestros · Departamento de Psiquiatría - UANL</title>
     <link rel="stylesheet" href="../style.css">
+
+    <style>
+        main.pagina-interior {
+            padding-top: 34px;
+        }
+
+        #planta-maestros .tarjeta-etiqueta {
+            display: inline-block;
+            margin-top: 4px;
+            margin-bottom: 10px;
+        }
+
+        .jefe-hero-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 24px 28px;
+            margin: 22px 0 30px;
+            background: linear-gradient(135deg, #002b57 0%, #003b73 100%);
+            color: #ffffff;
+            border-bottom: 4px solid var(--dorado, #d4a017);
+            border-radius: 16px;
+            box-shadow: 0 10px 24px rgba(0, 51, 102, 0.14);
+        }
+
+        .jefe-hero-left {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+        }
+
+        .jefe-hero-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #f8d47c;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: 2px solid #f8d47c;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .jefe-hero-info span {
+            display: block;
+            margin-bottom: 4px;
+            color: #f8d47c;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .jefe-hero-info strong {
+            display: block;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.25rem;
+            color: #ffffff;
+            margin-bottom: 2px;
+        }
+
+        .jefe-hero-info small {
+            color: #cbd5e1;
+            font-size: 0.86rem;
+        }
+
+        .jefe-hero-stats {
+            display: flex;
+            gap: 14px;
+        }
+
+        .stat-mini {
+            padding: 10px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-mini strong {
+            display: block;
+            font-size: 1.2rem;
+            color: #f8d47c;
+            line-height: 1.1;
+        }
+
+        .stat-mini span {
+            font-size: 0.75rem;
+            color: #e2e8f0;
+        }
+
+        .dir-controles {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 22px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .dir-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .dir-tab {
+            padding: 8px 15px;
+            background: #f5f7fa;
+            color: var(--azul, #003366);
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid #d9e2ec;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 150ms ease;
+        }
+
+        .dir-tab:hover {
+            border-color: var(--azul, #003366);
+        }
+
+        .dir-tab.activo {
+            background: var(--azul, #003366);
+            color: #ffffff;
+            border-color: var(--azul, #003366);
+        }
+
+        .dir-buscador {
+            width: 100%;
+            max-width: 280px;
+            padding: 9px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+        }
+
+        .dir-buscador:focus {
+            outline: none;
+            border-color: var(--azul, #003366);
+        }
+        
+        .bloque-docente {
+            margin-bottom: 32px;
+        }
+
+        .bloque-header-linea {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--dorado, #d4a017);
+        }
+
+        .subtitulo-bloque {
+            margin: 0;
+            color: var(--azul, #003366);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.24rem;
+        }
+
+        .contador-pill {
+            padding: 4px 12px;
+            background: #e6f0fa;
+            color: var(--azul, #003366);
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-radius: 999px;
+        }
+
+        .dir-lista {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .dir-fila {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+            background: #f8fafc;
+            border: 1px solid #d9e2ec;
+            border-radius: 12px;
+            transition: border-color 150ms ease, background-color 150ms ease, transform 150ms ease;
+        }
+
+        .dir-fila:hover {
+            background: #eef4fa;
+            border-color: #9fb3c8;
+            transform: translateY(-1px);
+        }
+
+        .dir-persona {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .dir-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background: #ffffff;
+            color: var(--azul, #003366);
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1px solid #cbd5e1;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .dir-nombre {
+            color: #102a43;
+            font-size: 0.93rem;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .dir-badge {
+            padding: 4px 10px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .badge-med {
+            background: #e6f0fa;
+            color: #003366;
+        }
+
+        .badge-pos {
+            background: #fef6e0;
+            color: #8a6300;
+        }
+
+        .badge-lic {
+            background: #edf2f7;
+            color: #334e68;
+        }
+
+        .sin-resultados {
+            display: none;
+            padding: 28px;
+            color: var(--texto-suave, #52606d);
+            font-size: 0.95rem;
+            text-align: center;
+            background: #f8fafc;
+            border-radius: 12px;
+        }
+
+        @media (max-width: 820px) {
+            .dir-lista {
+                grid-template-columns: 1fr;
+            }
+            .jefe-hero-stats {
+                width: 100%;
+            }
+            .stat-mini {
+                flex: 1;
+            }
+        }
+    </style>
 </head>
 <body>
 <header>
@@ -73,83 +356,106 @@
 </header>
 
 <main class="pagina-interior">
-    <section class="contenido-pagina directorio-docente" id="planta-maestros">
-        <div class="seccion-encabezado">
-            <span class="tarjeta-etiqueta">Cuerpo Académico y Clínico</span>
-            <h1>Planta de Maestros</h1>
-            <p class="seccion-intro">
-                Profesores titulares e invitados que integran el equipo docente, asistencial y de investigación
-                del Departamento de Psiquiatría del Hospital Universitario “Dr. José Eleuterio González”.
-            </p>
+    <section class="contenido-pagina" id="planta-maestros">
+        <span class="tarjeta-etiqueta">Cuerpo Académico y Clínico</span>
+        <h1>Planta de Maestros</h1>
+        <p class="seccion-intro">
+            Profesores titulares e invitados que integran el equipo docente, asistencial y de investigación
+            del Departamento de Psiquiatría del Hospital Universitario “Dr. José Eleuterio González”.
+        </p>
+
+        <div class="jefe-hero-card">
+            <div class="jefe-hero-left">
+                <div class="jefe-hero-avatar" aria-hidden="true">SF</div>
+                <div class="jefe-hero-info">
+                    <span>Jefe del Departamento de Psiquiatría</span>
+                    <strong>Dr. Stefan M. Fernández Zambrano</strong>
+                    <small>Hospital Universitario “Dr. José Eleuterio González” · UANL</small>
+                </div>
+            </div>
+            <div class="jefe-hero-stats">
+                <div class="stat-mini">
+                    <strong>34</strong>
+                    <span>Profesores</span>
+                </div>
+                <div class="stat-mini">
+                    <strong>4</strong>
+                    <span>Invitados</span>
+                </div>
+            </div>
         </div>
 
-        <!-- JEFE DEL SERVICIO DESTACADO -->
-        <div class="bloque-docente">
-            <h2 class="subtitulo-bloque">Jefatura del Departamento</h2>
-            <article class="docente-jefe-card">
-                <div class="docente-badge">Jefe del Servicio</div>
-                <h3>Dr. Stefan M. Fernández Zambrano</h3>
-                <p>Departamento de Psiquiatría · Hospital Universitario UANL</p>
-            </article>
+        <div class="dir-controles">
+            <div class="dir-tabs" role="tablist" aria-label="Filtrar planta docente">
+                <button type="button" class="dir-tab activo" data-filtro="todos">Todos (38)</button>
+                <button type="button" class="dir-tab" data-filtro="titulares">Profesores (34)</button>
+                <button type="button" class="dir-tab" data-filtro="invitados">Maestros Invitados (4)</button>
+            </div>
+            <input
+                type="text"
+                id="buscarDocente"
+                class="dir-buscador"
+                placeholder="Buscar por nombre o grado..."
+                aria-label="Buscar docente">
         </div>
 
-        <!-- PROFESORES EN CUADRÍCULA DE 3 COLUMNAS -->
-        <div class="bloque-docente">
+        <div class="bloque-docente" id="bloqueTitulares">
             <div class="bloque-header-linea">
                 <h2 class="subtitulo-bloque">Profesores</h2>
-                <span class="contador-pill">34 docentes</span>
+                <span class="contador-pill" id="contadorTitulares">34 docentes</span>
             </div>
-            <ul class="docentes-grid">
-                <li><span class="grado">Dr.</span> Antonio César Garza Guerrero</li>
-                <li><span class="grado">Dra.</span> María Ofelia Piñeyro Garza</li>
-                <li><span class="grado">Lic.</span> Daniela Escobedo Belloc</li>
-                <li><span class="grado">Lic.</span> Verónica Flores Treviño</li>
-                <li><span class="grado">Lic.</span> Martha Cantú Cavazos</li>
-                <li><span class="grado">Dra.</span> Rita Maritza Pecero Osorio</li>
-                <li><span class="grado">Dra.</span> Ana Elisa Gutiérrez Cortés</li>
-                <li><span class="grado">Lic.</span> Oralia Amparo del Castillo Guzmán</li>
-                <li><span class="grado">Lic.</span> Olga Damaris Gutiérrez Hernández</li>
-                <li><span class="grado">Dr.</span> Omar Kawas Valle</li>
-                <li><span class="grado">Dr.</span> Jaime Óscar Treviño Treviño</li>
-                <li><span class="grado">Dr.</span> Javier Lugoleos Cano</li>
-                <li><span class="grado">Dr.</span> Francisco Javier Rodríguez Lara</li>
-                <li><span class="grado">Dr.</span> Mario Hernando Cáceres Vargas</li>
-                <li><span class="grado">Dr. Med.</span> José Alfonso Ontiveros Sánchez de la Barquera</li>
-                <li><span class="grado">Dr.</span> Jorge Mascareñas Ruiz</li>
-                <li><span class="grado">Dr.</span> Rolando de León Luévano</li>
-                <li><span class="grado">Dr.</span> Felipe Homero Sandoval Avilés</li>
-                <li><span class="grado">Dr.</span> Juan José Roque Segovia</li>
-                <li><span class="grado">Dr.</span> Raúl Díaz Niño de Rivera</li>
-                <li><span class="grado">Dr.</span> Juan Rubén Vieyra Chacón</li>
-                <li><span class="grado">Dr.</span> Magdaleno Pérez Hernández</li>
-                <li><span class="grado">Dra.</span> Myrthala Juárez Treviño</li>
-                <li><span class="grado">Dr.</span> Antonio Costilla Esquivel</li>
-                <li><span class="grado">Dra.</span> Ma. Isabel Valdez Rangel</li>
-                <li><span class="grado">Dr.</span> Alfredo B. Cuéllar Barboza</li>
-                <li><span class="grado">Dr.</span> José Antonio López Rangel</li>
-                <li><span class="grado">Lic.</span> Dionicio Alan Galarza Molina</li>
-                <li><span class="grado">Dr. C. Med.</span> Miguel Valdés Adamchik</li>
-                <li><span class="grado">Lic.</span> Daniela Haydeé Romero Guerra</li>
-                <li><span class="grado">Dr.</span> Carlos Augusto López Acevo</li>
-                <li><span class="grado">Dra.</span> Raquel Alejandra Sánchez Núñez</li>
-                <li><span class="grado">Dr.</span> Manuel Andrés Gardea Reséndez</li>
-                <li><span class="grado">Dr.</span> José Gerardo Garza Marichalar</li>
+            <ul class="dir-lista" id="listaTitulares">
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">AG</span><span class="dir-nombre">Dr. Antonio César Garza Guerrero</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">MP</span><span class="dir-nombre">Dra. María Ofelia Piñeyro Garza</span></div><span class="dir-badge badge-med">Dra.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">DE</span><span class="dir-nombre">Lic. Daniela Escobedo Belloc</span></div><span class="dir-badge badge-lic">Lic.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">VF</span><span class="dir-nombre">Lic. Verónica Flores Treviño</span></div><span class="dir-badge badge-lic">Lic.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">MC</span><span class="dir-nombre">Lic. Martha Cantú Cavazos</span></div><span class="dir-badge badge-lic">Lic.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">RP</span><span class="dir-nombre">Dra. Rita Maritza Pecero Osorio</span></div><span class="dir-badge badge-med">Dra.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">AG</span><span class="dir-nombre">Dra. Ana Elisa Gutiérrez Cortés</span></div><span class="dir-badge badge-med">Dra.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">OC</span><span class="dir-nombre">Lic. Oralia Amparo del Castillo Guzmán</span></div><span class="dir-badge badge-lic">Lic.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">OG</span><span class="dir-nombre">Lic. Olga Damaris Gutiérrez Hernández</span></div><span class="dir-badge badge-lic">Lic.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">OK</span><span class="dir-nombre">Dr. Omar Kawas Valle</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">JT</span><span class="dir-nombre">Dr. Jaime Óscar Treviño Treviño</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">JL</span><span class="dir-nombre">Dr. Javier Lugoleos Cano</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">FR</span><span class="dir-nombre">Dr. Francisco Javier Rodríguez Lara</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">MC</span><span class="dir-nombre">Dr. Mario Hernando Cáceres Vargas</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">JO</span><span class="dir-nombre">Dr. Med. José Alfonso Ontiveros Sánchez de la Barquera</span></div><span class="dir-badge badge-pos">Dr. Med.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">JM</span><span class="dir-nombre">Dr. Jorge Mascareñas Ruiz</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">RL</span><span class="dir-nombre">Dr. Rolando de León Luévano</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">FS</span><span class="dir-nombre">Dr. Felipe Homero Sandoval Avilés</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">JR</span><span class="dir-nombre">Dr. Juan José Roque Segovia</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">RD</span><span class="dir-nombre">Dr. Raúl Díaz Niño de Rivera</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">JV</span><span class="dir-nombre">Dr. Juan Rubén Vieyra Chacón</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">MP</span><span class="dir-nombre">Dr. Magdaleno Pérez Hernández</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">MJ</span><span class="dir-nombre">Dra. Myrthala Juárez Treviño</span></div><span class="dir-badge badge-med">Dra.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">AC</span><span class="dir-nombre">Dr. Antonio Costilla Esquivel</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">MV</span><span class="dir-nombre">Dra. Ma. Isabel Valdez Rangel</span></div><span class="dir-badge badge-med">Dra.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">AC</span><span class="dir-nombre">Dr. Alfredo B. Cuéllar Barboza</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">JL</span><span class="dir-nombre">Dr. José Antonio López Rangel</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">DG</span><span class="dir-nombre">Lic. Dionicio Alan Galarza Molina</span></div><span class="dir-badge badge-lic">Lic.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">MV</span><span class="dir-nombre">Dr. C. Med. Miguel Valdés Adamchik</span></div><span class="dir-badge badge-pos">Dr. C. Med.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">DR</span><span class="dir-nombre">Lic. Daniela Haydeé Romero Guerra</span></div><span class="dir-badge badge-lic">Lic.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">CL</span><span class="dir-nombre">Dr. Carlos Augusto López Acevo</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">RS</span><span class="dir-nombre">Dra. Raquel Alejandra Sánchez Núñez</span></div><span class="dir-badge badge-med">Dra.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">MG</span><span class="dir-nombre">Dr. Manuel Andrés Gardea Reséndez</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">JG</span><span class="dir-nombre">Dr. José Gerardo Garza Marichalar</span></div><span class="dir-badge badge-med">Dr.</span></li>
             </ul>
         </div>
 
-        <!-- MAESTROS INVITADOS -->
-        <div class="bloque-docente">
+        <div class="bloque-docente" id="bloqueInvitados">
             <div class="bloque-header-linea">
                 <h2 class="subtitulo-bloque">Maestros Invitados</h2>
-                <span class="contador-pill">4 docentes</span>
+                <span class="contador-pill" id="contadorInvitados">4 docentes</span>
             </div>
-            <ul class="docentes-grid invitados-grid">
-                <li><span class="grado">Dr.</span> Teodoro Brosig Herrera</li>
-                <li><span class="grado">Dr.</span> Erasmo Saucedo Uribe</li>
-                <li><span class="grado">Dr.</span> Martín Martínez Vega</li>
-                <li><span class="grado">Dr.</span> Jesús Garza Martínez</li>
+            <ul class="dir-lista" id="listaInvitados">
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">TB</span><span class="dir-nombre">Dr. Teodoro Brosig Herrera</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">ES</span><span class="dir-nombre">Dr. Erasmo Saucedo Uribe</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">MM</span><span class="dir-nombre">Dr. Martín Martínez Vega</span></div><span class="dir-badge badge-med">Dr.</span></li>
+                <li class="dir-fila"><div class="dir-persona"><span class="dir-avatar">JG</span><span class="dir-nombre">Dr. Jesús Garza Martínez</span></div><span class="dir-badge badge-med">Dr.</span></li>
             </ul>
         </div>
+
+        <p id="sinResultados" class="sin-resultados">No se encontraron docentes con ese nombre o grado académico.</p>
     </section>
 </main>
 
@@ -187,6 +493,62 @@
             if (!m.contains(e.target)) m.removeAttribute('open');
         });
     });
+
+    const tabs = document.querySelectorAll('.dir-tab');
+    const buscador = document.getElementById('buscarDocente');
+    const bloqueTitulares = document.getElementById('bloqueTitulares');
+    const bloqueInvitados = document.getElementById('bloqueInvitados');
+    const filasTitulares = document.querySelectorAll('#listaTitulares .dir-fila');
+    const filasInvitados = document.querySelectorAll('#listaInvitados .dir-fila');
+    const contadorTitulares = document.getElementById('contadorTitulares');
+    const contadorInvitados = document.getElementById('contadorInvitados');
+    const sinResultados = document.getElementById('sinResultados');
+
+    let filtroActual = 'todos';
+
+    function normalizar(texto) {
+        return texto.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function actualizarDirectorio() {
+        const termino = normalizar(buscador.value.trim());
+
+        let visTitulares = 0;
+        filasTitulares.forEach((fila) => {
+            const coincide = normalizar(fila.textContent).includes(termino);
+            fila.style.display = coincide ? '' : 'none';
+            if (coincide) visTitulares++;
+        });
+
+        let visInvitados = 0;
+        filasInvitados.forEach((fila) => {
+            const coincide = normalizar(fila.textContent).includes(termino);
+            fila.style.display = coincide ? '' : 'none';
+            if (coincide) visInvitados++;
+        });
+
+        const mostrarTitulares = (filtroActual === 'todos' || filtroActual === 'titulares') && visTitulares > 0;
+        const mostrarInvitados = (filtroActual === 'todos' || filtroActual === 'invitados') && visInvitados > 0;
+
+        bloqueTitulares.style.display = mostrarTitulares ? '' : 'none';
+        bloqueInvitados.style.display = mostrarInvitados ? '' : 'none';
+
+        contadorTitulares.textContent = `${visTitulares} docente${visTitulares === 1 ? '' : 's'}`;
+        contadorInvitados.textContent = `${visInvitados} docente${visInvitados === 1 ? '' : 's'}`;
+
+        sinResultados.style.display = (!mostrarTitulares && !mostrarInvitados) ? 'block' : 'none';
+    }
+
+    tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+            tabs.forEach((t) => t.classList.remove('activo'));
+            tab.classList.add('activo');
+            filtroActual = tab.dataset.filtro;
+            actualizarDirectorio();
+        });
+    });
+
+    buscador.addEventListener('input', actualizarDirectorio);
 </script>
 </body>
 </html>

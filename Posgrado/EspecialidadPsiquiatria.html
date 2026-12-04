@@ -1,143 +1,298 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Especialidad en Psiquiatría</title>
-
+    <title>Especialidad en Psiquiatría · Departamento de Psiquiatría - UANL</title>
     <link rel="stylesheet" href="../style.css">
 
     <style>
-        .especialidad-container {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 25px;
+        .programa-wrapper {
+            max-width: 1120px;
+            margin: 34px auto 48px;
+            padding: 0 20px;
         }
 
-        .especialidad-header {
-            text-align: center;
-            margin-bottom: 35px;
+        .programa-banner {
+            padding: 34px 38px;
+            background: linear-gradient(135deg, #002b57 0%, #003b73 100%);
+            color: #ffffff;
+            border-bottom: 4px solid #d4a017;
+            border-radius: 16px;
+            margin-bottom: 28px;
+            box-shadow: 0 10px 24px rgba(0, 51, 102, 0.12);
         }
 
-        .especialidad-header h1 {
-            margin-bottom: 15px;
-        }
-
-        .modalidad {
+        .programa-banner-tag {
             display: inline-block;
-            padding: 9px 20px;
-            border-radius: 5px;
-            font-weight: bold;
-            margin: 10px 0;
+            margin-bottom: 10px;
+            padding: 4px 12px;
+            background: rgba(255, 255, 255, 0.12);
+            color: #f8d47c;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            border-radius: 999px;
         }
 
-        .reconocimiento {
-            margin-top: 15px;
+        .programa-banner h1 {
+            margin: 0;
+            color: #ffffff;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.9rem;
+            line-height: 1.28;
+            font-weight: 600;
         }
 
-        .reconocimiento a {
-            text-decoration: none;
-            font-weight: bold;
+        .programa-layout {
+            display: grid;
+            grid-template-columns: 1.6fr 0.9fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .programa-principal {
+            background: #ffffff;
+            padding: 32px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
         }
 
         .seccion-especialidad {
-            margin-bottom: 40px;
+            margin-bottom: 32px;
+            padding-bottom: 26px;
+            border-bottom: 1px solid #e2e8f0;
         }
 
-        .seccion-especialidad h2 {
-            padding-bottom: 12px;
-            border-bottom: 2px solid #888;
-            margin-bottom: 20px;
+        .seccion-especialidad:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
         }
 
-        .seccion-especialidad h3 {
-            margin-top: 25px;
-            margin-bottom: 12px;
+        .programa-principal h2 {
+            margin: 0 0 14px;
+            color: #003366;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.3rem;
         }
 
-        .seccion-especialidad p {
-            line-height: 1.8;
-            text-align: justify;
+        .programa-principal h3 {
+            margin: 20px 0 8px;
+            color: #003366;
+            font-size: 1rem;
         }
 
-        .seccion-especialidad ul {
-            padding-left: 25px;
-            line-height: 1.9;
+        .programa-principal h4 {
+            margin: 14px 0 6px;
+            color: #334e68;
+            font-size: 0.93rem;
         }
 
-        .duracion-card {
-            padding: 20px;
-            border-radius: 8px;
-            margin: 20px 0;
+        .programa-principal p {
+            margin: 0 0 14px;
+            color: #334e68;
+            font-size: 0.96rem;
+            line-height: 1.75;
+        }
+
+        .programa-principal ul {
+            margin: 0 0 14px;
+            padding-left: 20px;
+            color: #334e68;
+            font-size: 0.94rem;
+            line-height: 1.7;
+        }
+
+        .programa-principal li {
+            margin-bottom: 6px;
+        }
+
+        /* Sidebar fija */
+        .programa-sidebar {
+            position: sticky;
+            top: 90px;
+            background: #ffffff;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            border-top: 4px solid #d4a017;
+            border-radius: 16px;
+            box-shadow: 0 6px 18px rgba(0, 51, 102, 0.05);
+        }
+
+        .programa-sidebar h3 {
+            margin: 0 0 16px;
+            color: #003366;
+            font-size: 1.05rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .ficha-item {
+            margin-bottom: 16px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .ficha-item:last-of-type {
+            border-bottom: none;
+            margin-bottom: 18px;
+            padding-bottom: 0;
+        }
+
+        .ficha-label {
+            display: block;
+            margin-bottom: 4px;
+            color: #627d98;
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .ficha-valor {
+            color: #102a43;
+            font-size: 0.92rem;
+            line-height: 1.55;
+        }
+
+        .ficha-valor strong {
+            color: #003366;
+        }
+
+        .btn-pnpc {
+            display: block;
             text-align: center;
+            padding: 11px 16px;
+            background: #f0f4f8;
+            color: #003366;
+            border: 1px solid #bcccdc;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
         }
 
-        .duracion-card h3 {
-            margin: 0 0 8px;
+        .btn-pnpc:hover {
+            background: #003366;
+            color: #ffffff;
+            border-color: #003366;
         }
 
-        .plan-anio {
-            margin-bottom: 35px;
+        /* Plan de estudios y buscador */
+        .plan-header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .plan-header h2 {
+            margin: 0;
+        }
+
+        .buscador-materias {
+            width: 100%;
+            max-width: 280px;
+            padding: 9px 13px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            box-sizing: border-box;
+        }
+
+        .buscador-materias:focus {
+            outline: none;
+            border-color: #003366;
         }
 
         .tabla-plan {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 15px;
         }
 
         .tabla-plan th,
         .tabla-plan td {
-            padding: 12px 15px;
+            padding: 11px 12px;
+            border-bottom: 1px solid #e2e8f0;
             text-align: left;
-            border-bottom: 1px solid #ddd;
+            font-size: 0.9rem;
         }
 
         .tabla-plan th {
-            font-weight: bold;
+            background: #f8fafc;
+            color: #003366;
+            font-weight: 700;
+            border-top: 1px solid #e2e8f0;
+            border-bottom: 2px solid #003366;
         }
 
-        .tabla-plan td:last-child,
-        .tabla-plan th:last-child {
+        .tabla-plan th:last-child,
+        .tabla-plan td:last-child {
             text-align: center;
-            width: 100px;
+            width: 95px;
         }
 
-        .tabla-plan tbody tr:hover {
-            background-color: rgba(128, 128, 128, 0.12);
+        .tabla-plan td:last-child {
+            font-weight: 700;
+            color: #003366;
         }
 
-        .buscador-materias {
-            width: 100%;
-            max-width: 450px;
-            padding: 12px 15px;
-            margin: 15px 0 20px;
-            border: 1px solid #aaa;
-            border-radius: 6px;
-            font-size: 15px;
+        .tabla-plan tbody tr:not(.semestre-titulo):not(.catalogo-titulo):hover {
+            background: #f8fafc;
         }
 
-        @media (max-width: 650px) {
-            .especialidad-container {
-                padding: 12px;
+        .tabla-plan .semestre-titulo td,
+        .tabla-plan .catalogo-titulo td {
+            padding-top: 22px;
+            padding-bottom: 8px;
+            color: #003366;
+            font-weight: 700;
+            font-size: 0.96rem;
+            border-bottom: 2px solid #d4a017;
+        }
+
+        .sin-resultados {
+            display: none;
+            margin: 18px 0 0;
+            color: #627d98;
+            font-size: 0.92rem;
+            text-align: center;
+        }
+
+        @media (max-width: 880px) {
+            .programa-layout {
+                grid-template-columns: 1fr;
             }
 
-            .tabla-plan {
-                font-size: 13px;
+            .programa-sidebar {
+                position: static;
+                order: -1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .programa-banner {
+                padding: 24px 22px;
             }
 
-            .tabla-plan th,
-            .tabla-plan td {
-                padding: 9px 7px;
+            .programa-banner h1 {
+                font-size: 1.45rem;
+            }
+
+            .programa-principal {
+                padding: 22px 18px;
             }
         }
     </style>
 </head>
 
 <body>
-        <header>
+<header>
     <nav aria-label="Navegación principal">
         <a href="../Index.html" class="brand">
             <span class="brand-puzzle-logo">
@@ -201,247 +356,135 @@
         </ul>
     </nav>
 </header>
-    
-    <main class="especialidad-container">
 
-        <header class="especialidad-header">
-    <h1>Especialidad en Psiquiatría</h1>
-    <div class="modalidad">Modalidad: Escolarizada</div>
-    <div class="reconocimiento">
-        <a href="http://posgradomedicina.uanl.mx/pnpc/psiquiatria/" target="_blank" rel="noopener noreferrer">
-            Programa Reconocido por el PNPC con Nivel En Desarrollo
-        </a>
+<main class="programa-wrapper">
+    <div class="programa-banner">
+        <span class="programa-banner-tag">Oferta Educativa · Posgrado</span>
+        <h1>Especialidad en Psiquiatría</h1>
     </div>
-</header>
 
-
-        <section class="seccion-especialidad">
-
-            <h2>Propósito del Programa Educativo de Psiquiatría</h2>
-
-            <p>
-                El propósito del programa es formar especialistas en conocimientos
-                generales de Psiquiatría, con base en el modelo biopsicosocial,
-                teoría de sistemas generales, y los avances recientes en psiquiatría
-                biológica, neurociencias y psicofarmacología.
-
-                Comprometidos con los principios éticos para la atención integral
-                de las personas que acudan a solicitar sus servicios. Que permite
-                obtener bases sólidas y conocimientos de vanguardia con una calidad
-                competitiva internacional con un perfil ético, profesional y científico.
-            </p>
-
-        </section>
-
-
-        <section class="seccion-especialidad">
-
-            <h2>Duración de los Estudios</h2>
-
-            <div class="duracion-card">
-                <h3>4 años</h3>
-                <p>Duración total del programa educativo.</p>
-            </div>
-
-        </section>
-
-
-        <section class="seccion-especialidad">
-
-            <h2>Requisitos de Ingreso</h2>
-
-            <h3>Requisitos Académicos</h3>
-
-            <ul>
-                <li>Contar con el título y cédula de Médico Cirujano Partero o su equivalente reconocido (Médico Cirujano, Licenciado en Medicina).</li>
-
-                <li>Copia de certificado completo con promedio expedido por la Facultad de Medicina.</li>
-
-                <li>Constancia de Internado de Pregrado y Servicio Social.</li>
-
-                <li>Carta de Seleccionado en el Examen Nacional de Residencias Médicas ENARM de la CIFRHS.</li>
-
-                <li>Currículum vitae.</li>
-            </ul>
-
-
-            <h3>Requisitos Legales</h3>
-
-            <ul>
-                <li>Copia de identificación oficial con fotografía.</li>
-
-                <li>Copia de acta de nacimiento.</li>
-
-                <li>Carta de No Antecedentes Penales (para aspirantes de otros estados).</li>
-
-                <li>Certificado de Salud.</li>
-
-                <li>Registro Federal de Contribuyentes.</li>
-
-                <li>Copia de la CURP.</li>
-
-                <li>Copia de la cartilla del servicio militar liberada.</li>
-            </ul>
-
-        </section>
-
-
-
-        <section class="seccion-especialidad">
-
-            <h2>Requisitos de Selección</h2>
-
-            <h3>1. Requisitos de la Universidad</h3>
-
-            <h3>Para los no egresados de la UANL:</h3>
-
-            <ul>
-                <li>Todos los mencionados previamente para los egresados de la UANL, más:</li>
-
-                <li>Copia del certificado de secundaria, preparatoria legalizado y licenciatura legalizado.</li>
-            </ul>
-
-
-            <h3>Para los extranjeros:</h3>
-
-            <ul>
-                <li>Todos los mencionados previamente para los mexicanos, más:</li>
-
-                <li>Carta de beca de manutención de su país o de alguna institución.</li>
-
-                <li>Forma migratoria FM-3.</li>
-            </ul>
-
-
-            <h3>2. Requisitos de la Dependencia</h3>
-
-            <ul>
-                <li>Solicitud de inscripción.</li>
-
-                <li>Aprobación del Examen de Selección Interna.</li>
-
-                <li>
-                    Se trata de un examen que explora los conocimientos generales
-                    de la Licenciatura, siendo elaborado a partir de reactivos
-                    enviados por los profesores de la Facultad de Medicina de la UANL.
-                </li>
-
-                <li>Realizar entrevista con el Jefe de Departamento.</li>
-
-                <li>Examen psicométrico.</li>
-
-                <li>Examen de ubicación de inglés.</li>
-            </ul>
-
-        </section>
-
-
-        <section class="seccion-especialidad">
-
-            <h2>Requisitos de Egreso</h2>
-
-            <h3>Requisitos Académicos</h3>
-
-            <ul>
-                <li>Acreditar la totalidad de las actividades académicas en el plan de estudios con una calificación mínima de 80.</li>
-
-                <li>Aprobar el examen anual de conocimientos aplicado por la Universidad Autónoma de Nuevo León.</li>
-
-                <li>Deberán entregar la tesis de acuerdo a los lineamientos establecidos por la Subdirección de Estudios de Posgrado.</li>
-
-                <li>Deberán entregar un trabajo de investigación publicado.</li>
-
-                <li>
-                    Aprobar el examen oral y práctico aplicado por un jurado,
-                    el cual está compuesto por 3 profesores designados por el
-                    Departamento de Psiquiatría y la Subdirección de Estudios
-                    de Posgrado de la Facultad de Medicina de la UANL.
-                </li>
-
-                <li>
-                    Una vez cumplido con los requisitos anteriores se extenderá
-                    el título de la Especialidad en Psiquiatría por la Universidad
-                    Autónoma de Nuevo León.
-                </li>
-            </ul>
-
-
-            <h3>Requisitos Legales</h3>
-
-            <ul>
-                <li>Acta de Nacimiento original (vigencia seis meses).</li>
-
-                <li>Kárdex completo de fecha reciente y copia fotostática (Vigencia seis meses).</li>
-
-                <li>Cédula Profesional de Licenciatura original y copia fotostática (no aplica para extranjeros).</li>
-
-                <li>Copia de Título de Licenciatura por ambos lados (Tamaño carta).</li>
-
-                <li>
-                    Copia fotostática de la Clave Única de Registro de Población
-                    (CURP), hoja impresa de Internet reciente de la página
-                    www.renapo.gob.mx (6 meses). Responsabilidad del interesado.
-                </li>
-
-                <li>Copia de identificación oficial. (Credencial del INE, pasaporte o licencia de conducir).</li>
-
-                <li>
-                    Si tiene revalidación de estudios, deberá traer certificado
-                    original legalizado, expedido por cada una de las instituciones
-                    donde se cursaron los estudios parciales, si la revalidación
-                    se realizó por la UANL, anexar también el dictamen de revalidación.
-                </li>
-            </ul>
-
-
-            <h3>Requisitos Específicos del Programa</h3>
-
-            <ul>
-                <li>
-                    Presentación y aprobación del trabajo de tesis en alguna de
-                    las líneas de generación de conocimiento del Departamento
-                    de Psiquiatría.
-                </li>
-
-                <li>
-                    Deberán de entregar la tesis de acuerdo a los lineamientos
-                    establecidos por la Subdirección de Estudios de Posgrado.
-                </li>
-
-                <li>Deberán entregar un trabajo de investigación publicado.</li>
-            </ul>
-
-        </section>
-
-
-
-        <section class="seccion-especialidad">
-
-            <h2>Plan de Estudios</h2>
-
-            <p><strong>Duración: 4 años</strong></p>
-
-            <input
-                type="text"
-                id="buscarMateria"
-                class="buscador-materias"
-                placeholder="Buscar una materia..."
-            >
-
-
-            <div class="plan-anio">
-
-                <h3>Primer Año</h3>
-
-                <table class="tabla-plan">
+    <div class="programa-layout">
+        <!-- COLUMNA PRINCIPAL -->
+        <div class="programa-principal">
+            <section class="seccion-especialidad">
+                <h2>Presentación y Propósito</h2>
+                <p>
+                    La Especialidad en Psiquiatría es un programa educativo de posgrado
+                    que tiene como objetivo formar especialistas en conocimientos generales
+                    de Psiquiatría, con base en el modelo biopsicosocial, teoría de sistemas
+                    generales, y los avances recientes en psiquiatría biológica, neurociencias
+                    y psicofarmacología.
+                </p>
+                <p>
+                    Comprometidos con los principios éticos para la atención integral de las
+                    personas que acudan a solicitar sus servicios, permite obtener bases
+                    sólidas y conocimientos de vanguardia con una calidad competitiva internacional
+                    y un perfil ético, profesional y científico.
+                </p>
+            </section>
+
+            <section class="seccion-especialidad">
+                <h2>Requisitos de Ingreso</h2>
+
+                <h3>Requisitos Académicos</h3>
+                <ul>
+                    <li>Contar con el título y cédula de Médico Cirujano Partero o su equivalente reconocido (Médico Cirujano, Licenciado en Medicina).</li>
+                    <li>Copia de certificado completo con promedio expedido por la Facultad de Medicina.</li>
+                    <li>Constancia de Internado de Pregrado y Servicio Social.</li>
+                    <li>Carta de Seleccionado en el Examen Nacional de Residencias Médicas (ENARM) de la CIFRHS.</li>
+                    <li>Currículum vitae.</li>
+                </ul>
+
+                <h3>Requisitos Legales</h3>
+                <ul>
+                    <li>Copia de identificación oficial con fotografía.</li>
+                    <li>Copia de acta de nacimiento.</li>
+                    <li>Carta de No Antecedentes Penales (para aspirantes de otros estados).</li>
+                    <li>Certificado de Salud.</li>
+                    <li>Registro Federal de Contribuyentes (RFC).</li>
+                    <li>Copia de la CURP.</li>
+                    <li>Copia de la cartilla del servicio militar liberada.</li>
+                </ul>
+            </section>
+
+            <section class="seccion-especialidad">
+                <h2>Requisitos de Selección</h2>
+
+                <h3>1. Requisitos de la Universidad</h3>
+                <h4>Para los no egresados de la UANL:</h4>
+                <ul>
+                    <li>Todos los mencionados previamente para los egresados de la UANL, más copia del certificado de secundaria, preparatoria y licenciatura legalizados.</li>
+                </ul>
+
+                <h4>Para los extranjeros:</h4>
+                <ul>
+                    <li>Todos los mencionados previamente para los mexicanos.</li>
+                    <li>Carta de beca de manutención de su país o de alguna institución.</li>
+                    <li>Forma migratoria FM-3.</li>
+                </ul>
+
+                <h3>2. Requisitos de la Dependencia</h3>
+                <ul>
+                    <li>Solicitud de inscripción.</li>
+                    <li>Aprobación del Examen de Selección Interna (explora conocimientos generales de la Licenciatura, elaborado a partir de reactivos enviados por profesores de la Facultad de Medicina de la UANL).</li>
+                    <li>Realizar entrevista con el Jefe de Departamento.</li>
+                    <li>Examen psicométrico.</li>
+                    <li>Examen de ubicación de inglés.</li>
+                </ul>
+            </section>
+
+            <section class="seccion-especialidad">
+                <h2>Requisitos de Egreso</h2>
+
+                <h3>Requisitos Académicos</h3>
+                <ul>
+                    <li>Acreditar la totalidad de las actividades académicas en el plan de estudios con una calificación mínima de 80.</li>
+                    <li>Aprobar el examen anual de conocimientos aplicado por la Universidad Autónoma de Nuevo León.</li>
+                    <li>Entregar la tesis de acuerdo a los lineamientos establecidos por la Subdirección de Estudios de Posgrado.</li>
+                    <li>Entregar un trabajo de investigación publicado.</li>
+                    <li>Aprobar el examen oral y práctico aplicado por un jurado compuesto por 3 profesores designados por el Departamento de Psiquiatría y la Subdirección de Estudios de Posgrado de la Facultad de Medicina de la UANL.</li>
+                    <li>Una vez cumplidos los requisitos anteriores, se extenderá el título de la Especialidad en Psiquiatría por la Universidad Autónoma de Nuevo León.</li>
+                </ul>
+
+                <h3>Requisitos Legales</h3>
+                <ul>
+                    <li>Acta de Nacimiento original (vigencia seis meses).</li>
+                    <li>Kárdex completo de fecha reciente y copia fotostática (vigencia seis meses).</li>
+                    <li>Cédula Profesional de Licenciatura original y copia fotostática (no aplica para extranjeros).</li>
+                    <li>Copia de Título de Licenciatura por ambos lados (tamaño carta).</li>
+                    <li>Copia fotostática de la CURP, hoja impresa reciente de la página <code>www.renapo.gob.mx</code> (vigencia 6 meses).</li>
+                    <li>Copia de identificación oficial (credencial del INE, pasaporte o licencia de conducir).</li>
+                    <li>Si tiene revalidación de estudios, deberá presentar certificado original legalizado expedido por cada institución donde se cursaron los estudios parciales; si se realizó por la UANL, anexar también el dictamen de revalidación.</li>
+                </ul>
+
+                <h3>Requisitos Específicos del Programa</h3>
+                <ul>
+                    <li>Presentación y aprobación del trabajo de tesis en alguna de las líneas de generación de conocimiento del Departamento de Psiquiatría.</li>
+                    <li>Entregar la tesis de acuerdo a los lineamientos establecidos por la Subdirección de Estudios de Posgrado.</li>
+                    <li>Entregar un trabajo de investigación publicado.</li>
+                </ul>
+            </section>
+
+            <section class="seccion-especialidad">
+                <div class="plan-header">
+                    <h2>Plan de Estudios</h2>
+                    <input
+                        type="text"
+                        id="buscarMateria"
+                        class="buscador-materias"
+                        placeholder="Buscar unidad de aprendizaje..."
+                        aria-label="Buscar materia del plan de estudios">
+                </div>
+
+                <table class="tabla-plan" id="tablaPlan">
                     <thead>
                         <tr>
                             <th>Unidad de Aprendizaje</th>
                             <th>C/Hr</th>
                         </tr>
                     </thead>
-
                     <tbody>
+                        <tr class="semestre-titulo"><td colspan="2">Primer Año</td></tr>
                         <tr><td>Psicopatología</td><td>323</td></tr>
                         <tr><td>Psiquiatría de Urgencias</td><td>957</td></tr>
                         <tr><td>Comunidad Terapéutica</td><td>618</td></tr>
@@ -450,31 +493,13 @@
                         <tr><td>Psicoterapia a Pacientes Limítrofes</td><td>618</td></tr>
                         <tr><td>Conceptos Esenciales en Psicoterapia</td><td>188</td></tr>
                         <tr><td>Conceptos Básicos de Teoría Psicodinámica I</td><td>188</td></tr>
-                        <tr><td>Entrevista Psiquiátrica: Aplicación Practica</td><td>323</td></tr>
+                        <tr><td>Entrevista Psiquiátrica: Aplicación Práctica</td><td>323</td></tr>
                         <tr><td>Psiquiatría Infantil I: Desarrollo</td><td>188</td></tr>
                         <tr><td>Psicofarmacología II</td><td>618</td></tr>
                         <tr><td>Psiconeurología y Neuroimagen</td><td>188</td></tr>
                         <tr><td>Metodología de la Investigación</td><td>188</td></tr>
-                    </tbody>
-                </table>
 
-            </div>
-
-
-
-            <div class="plan-anio">
-
-                <h3>Segundo Año</h3>
-
-                <table class="tabla-plan">
-                    <thead>
-                        <tr>
-                            <th>Unidad de Aprendizaje</th>
-                            <th>C/Hr</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
+                        <tr class="semestre-titulo"><td colspan="2">Segundo Año</td></tr>
                         <tr><td>Psicoterapia Psicodinámica</td><td>1,745</td></tr>
                         <tr><td>Psicoterapia de Grupo</td><td>294</td></tr>
                         <tr><td>Conceptos Básicos de Teoría Psicodinámica II</td><td>922</td></tr>
@@ -482,26 +507,8 @@
                         <tr><td>Psicoterapia de Familia</td><td>777</td></tr>
                         <tr><td>Psiquiatría de Enlace</td><td>922</td></tr>
                         <tr><td>Psicofarmacología Clínica Aplicada I</td><td>1,406</td></tr>
-                    </tbody>
-                </table>
 
-            </div>
-
-
-
-            <div class="plan-anio">
-
-                <h3>Tercer Año</h3>
-
-                <table class="tabla-plan">
-                    <thead>
-                        <tr>
-                            <th>Unidad de Aprendizaje</th>
-                            <th>C/Hr</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
+                        <tr class="semestre-titulo"><td colspan="2">Tercer Año</td></tr>
                         <tr><td>Psicogeriatría</td><td>435</td></tr>
                         <tr><td>Adicciones y Rehabilitación</td><td>483</td></tr>
                         <tr><td>Psicofarmacología Clínica Aplicada II</td><td>2,827</td></tr>
@@ -510,71 +517,62 @@
                         <tr><td>Psiconeuroinmunoendocrinología</td><td>578</td></tr>
                         <tr><td>Psicoterapia Cognitivo Conductual</td><td>530</td></tr>
                         <tr><td>Sesión Bibliográfica Investigación e Integración de Literatura</td><td>291</td></tr>
-                    </tbody>
-                </table>
 
-            </div>
-
-
-
-            <div class="plan-anio">
-
-                <h3>Cuarto Año</h3>
-
-                <table class="tabla-plan">
-                    <thead>
-                        <tr>
-                            <th>Unidad de Aprendizaje</th>
-                            <th>C/Hr</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
+                        <tr class="semestre-titulo"><td colspan="2">Cuarto Año</td></tr>
                         <tr><td>Psiquiatría Comunitaria</td><td>667</td></tr>
                         <tr><td>Psiquiatría Forense y Legal</td><td>101</td></tr>
                         <tr><td>Ética en Psiquiatría</td><td>249</td></tr>
                         <tr><td>Modalidades Breves de Psicoterapia</td><td>667</td></tr>
                         <tr><td>Genética y Psiquiatría</td><td>298</td></tr>
                         <tr><td>Libre Elección</td><td>639</td></tr>
+
+                        <tr class="catalogo-titulo"><td colspan="2">Catálogo de Unidades de Aprendizaje de Libre Elección</td></tr>
+                        <tr><td>Rotación Interna en Servicios o Departamentos del Hospital Universitario “Dr. José Eleuterio González”</td><td>—</td></tr>
+                        <tr><td>Rotación Externa Regional o Nacional</td><td>—</td></tr>
+                        <tr><td>Rotación Externa Internacional</td><td>—</td></tr>
                     </tbody>
                 </table>
+                <p id="sinResultados" class="sin-resultados">No se encontraron unidades de aprendizaje con ese nombre.</p>
+            </section>
+        </div>
 
+        <!-- COLUMNA LATERAL (FICHA DEL PROGRAMA) -->
+        <aside class="programa-sidebar">
+            <h3>Ficha del Programa</h3>
+
+            <div class="ficha-item">
+                <span class="ficha-label">Duración</span>
+                <span class="ficha-valor"><strong>4 años</strong></span>
             </div>
 
-
-            <div class="plan-anio">
-
-                <h3>Catálogo de Unidades de Aprendizaje de Libre Elección</h3>
-
-                <table class="tabla-plan">
-
-                    <tbody>
-                        <tr>
-                            <td>Rotación Interna en Servicios o Departamentos del Hospital Universitario “Dr. José Eleuterio Garza”</td>
-                            <td>—</td>
-                        </tr>
-
-                        <tr>
-                            <td>Rotación Externa Regional o Nacional</td>
-                            <td>—</td>
-                        </tr>
-
-                        <tr>
-                            <td>Rotación Externa Internacional</td>
-                            <td>—</td>
-                        </tr>
-                    </tbody>
-
-                </table>
-
+            <div class="ficha-item">
+                <span class="ficha-label">Modalidad</span>
+                <span class="ficha-valor">Presencial</span>
             </div>
 
-        </section>
+            <div class="ficha-item">
+                <span class="ficha-label">Nivel Académico</span>
+                <span class="ficha-valor">Especialidad Médica</span>
+            </div>
 
-    </main>
+            <div class="ficha-item">
+                <span class="ficha-label">Título que otorga</span>
+                <span class="ficha-valor">Especialista en Psiquiatría</span>
+            </div>
 
-    
-  <footer class="site-footer">
+            <div class="ficha-item">
+                <span class="ficha-label">Reconocimiento</span>
+                <span class="ficha-valor">Programa Reconocido por el PNPC (Nivel En Desarrollo)</span>
+            </div>
+
+            <a href="http://posgradomedicina.uanl.mx/pnpc/psiquiatria/" target="_blank" rel="noopener noreferrer" class="btn-pnpc">
+                Ver Reconocimiento PNPC ↗
+            </a>
+        </aside>
+    </div>
+</main>
+
+<footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-brand">
             <img src="../cintillo.png" alt="Logos institucionales UANL, Hospital Universitario y Departamento de Psiquiatría" class="footer-logo">
@@ -602,11 +600,36 @@
 </footer>
 
 <script>
+    // Cierre de submenús al hacer clic fuera
     const menus = document.querySelectorAll('nav details');
     document.addEventListener('click', (e) => {
         menus.forEach((m) => {
             if (!m.contains(e.target)) m.removeAttribute('open');
         });
+    });
+
+    // Filtro en tiempo real del Plan de Estudios
+    const inputBuscar = document.getElementById('buscarMateria');
+    const filasPlan = document.querySelectorAll('#tablaPlan tbody tr');
+    const msgSinResultados = document.getElementById('sinResultados');
+
+    inputBuscar.addEventListener('input', () => {
+        const termino = inputBuscar.value.toLowerCase().trim();
+        let visibles = 0;
+
+        filasPlan.forEach((fila) => {
+            const esEncabezado = fila.classList.contains('semestre-titulo') || fila.classList.contains('catalogo-titulo');
+            if (esEncabezado) {
+                fila.style.display = termino === '' ? '' : 'none';
+                return;
+            }
+            const texto = fila.textContent.toLowerCase();
+            const coincide = texto.includes(termino);
+            fila.style.display = coincide ? '' : 'none';
+            if (coincide) visibles++;
+        });
+
+        msgSinResultados.style.display = visibles === 0 ? 'block' : 'none';
     });
 </script>
 </body>
