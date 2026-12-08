@@ -103,7 +103,6 @@
             margin-bottom: 6px;
         }
 
-        /* Sidebar fija */
         .programa-sidebar {
             position: sticky;
             top: 90px;
@@ -155,7 +154,6 @@
             color: #003366;
         }
 
-        /* Plan de estudios y buscador */
         .plan-header {
             display: flex;
             flex-wrap: wrap;
@@ -355,7 +353,6 @@
     </div>
 
     <div class="programa-layout">
-        <!-- COLUMNA PRINCIPAL -->
         <div class="programa-principal">
             <section class="seccion-especialidad">
                 <h2>Propósito del Programa Educativo</h2>
@@ -550,7 +547,6 @@
             </section>
         </div>
 
-        <!-- COLUMNA LATERAL (FICHA DEL PROGRAMA) -->
         <aside class="programa-sidebar">
             <h3>Ficha del Programa</h3>
 
@@ -583,7 +579,7 @@
             <img src="../cintillo.png" alt="Logos institucionales UANL, Hospital Universitario y Departamento de Psiquiatría" class="footer-logo">
             <div class="footer-info">
                 <strong>Departamento de Psiquiatría · Hospital Universitario “José E. González”</strong>
-                <p>Francisco I. Madero y Gonzalitos S/N, Mitras Centro, 64460 Monterrey, N.L. · Tel: (81) 8348.0585 y 86, ext. 221 y 227 / (81) 8347.6147</p>
+                <p>Francisco I. Madero y Gonzalitos S/N, Mitras Centro, 64460 Monterrey, N.L. · Tel: (81) 83891182, ext. 2804 y 2803</p>
             </div>
         </div>
 
@@ -605,7 +601,6 @@
 </footer>
 
 <script>
-    // Cierre de submenús al hacer clic fuera
     const menus = document.querySelectorAll('nav details');
     document.addEventListener('click', (e) => {
         menus.forEach((m) => {
@@ -613,7 +608,6 @@
         });
     });
 
-    // Filtro en tiempo real del Plan de Estudios
     const inputBuscar = document.getElementById('buscarMateria');
     const filasPlan = document.querySelectorAll('#tablaPlan tbody tr');
     const msgSinResultados = document.getElementById('sinResultados');
