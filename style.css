@@ -47,11 +47,11 @@ nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    max-width: 1180px;
+    gap: 12px;
+    max-width: 1240px;
     min-height: 76px;
     margin: 0 auto;
-    padding: 8px 24px;
+    padding: 8px 20px;
 }
 
 .brand {
@@ -85,7 +85,6 @@ nav {
     width: auto;
     max-width: 190px;
     object-fit: contain;
-    /* Como el fondo ya es negro, NO lleva invert(1); lighten vuelve transparente lo negro */
     filter: grayscale(1) brightness(1.6) contrast(1.4);
     mix-blend-mode: lighten;
 }
@@ -106,11 +105,22 @@ nav {
     font-size: 0.76rem;
 }
 
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    max-width: 1240px;
+    min-height: 76px;
+    margin: 0 auto;
+    padding: 8px 20px;
+}
+
 nav ul {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 4px;
+    gap: 2px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -120,11 +130,12 @@ nav > ul > li > a,
 nav summary {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 9px 13px;
+    gap: 5px;
+    padding: 8px 10px;
     color: var(--blanco);
-    font-size: 0.9rem;
+    font-size: 0.87rem;
     font-weight: 600;
+    white-space: nowrap;
     text-decoration: none;
     border-radius: 8px;
     cursor: pointer;
@@ -141,12 +152,14 @@ nav summary:focus-visible {
 }
 
 nav > ul > li > a.btn-contacto {
-    margin-left: 8px;
-    padding: 8px 18px;
+    margin-left: 6px;
+    padding: 8px 16px;
     color: var(--azul);
     background: var(--dorado);
     border-radius: 999px;
+    font-size: 0.86rem;
     font-weight: 700;
+    white-space: nowrap;
 }
 
 nav > ul > li > a.btn-contacto:hover {
@@ -312,7 +325,7 @@ main {
 
 .boton-principal:hover,
 .boton-principal:focus-visible {
-    background: #ffca3a;
+    background: #8c3aff;
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 }
@@ -666,7 +679,7 @@ body > section address {
 }
 
 @media (max-width: 600px) {
-    nav {
+nav {
         flex-direction: column;
         align-items: center;
         gap: 6px;
@@ -674,6 +687,7 @@ body > section address {
     }
 
     nav ul {
+        flex-wrap: wrap;
         justify-content: center;
         width: 100%;
     }
@@ -949,7 +963,6 @@ body > main > .tour-seccion,
     }
 }
 
-/* BLOQUES ENRIQUECIDOS DE CONTACTO */
 .contacto-tarjeta-info {
     padding: 16px 20px;
     margin-bottom: 14px;

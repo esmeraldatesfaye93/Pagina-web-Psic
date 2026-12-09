@@ -1,14 +1,307 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Proyectos de Investigación</title>
-  <link rel="stylesheet" href="../style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyectos de Investigación · Departamento de Psiquiatría - UANL</title>
+    <link rel="stylesheet" href="../style.css">
+
+    <style>
+        main.pagina-interior {
+            padding-top: 34px;
+        }
+
+        #proyectos-investigacion .tarjeta-etiqueta {
+            display: inline-block;
+            margin-top: 4px;
+            margin-bottom: 10px;
+        }
+
+        .proy-hero-card {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 24px 28px;
+            margin: 22px 0 32px;
+            background: linear-gradient(135deg, #002b57 0%, #003b73 100%);
+            color: #ffffff;
+            border-bottom: 4px solid var(--dorado, #fdb913);
+            border-radius: 16px;
+            box-shadow: 0 10px 24px rgba(0, 51, 102, 0.14);
+        }
+
+        .proy-hero-info {
+            max-width: 620px;
+        }
+
+        .proy-hero-info span {
+            display: block;
+            margin-bottom: 4px;
+            color: #f8d47c;
+            font-size: 0.76rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .proy-hero-info strong {
+            display: block;
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.25rem;
+            color: #ffffff;
+            margin-bottom: 6px;
+        }
+
+        .proy-hero-info small {
+            color: #d7e4f0;
+            font-size: 0.88rem;
+            line-height: 1.55;
+            display: block;
+        }
+
+        .proy-badge-muestra {
+            padding: 8px 14px;
+            background: rgba(253, 185, 19, 0.18);
+            color: #f8d47c;
+            border: 1px solid rgba(253, 185, 19, 0.55);
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        .subtitulo-bloque {
+            margin: 0 0 20px;
+            padding-bottom: 10px;
+            color: var(--azul, #003366);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.24rem;
+            border-bottom: 2px solid var(--dorado, #fdb913);
+        }
+
+        .lineas-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 36px;
+        }
+
+        .linea-card {
+            padding: 20px 22px;
+            background: #f8fafc;
+            border: 1px solid #d9e2ec;
+            border-left: 4px solid var(--azul, #003366);
+            border-radius: 13px;
+            transition: transform 150ms ease, border-color 150ms ease;
+        }
+
+        .linea-card:hover {
+            transform: translateY(-2px);
+            border-left-color: var(--dorado, #fdb913);
+            background: #ffffff;
+        }
+
+        .linea-card h3 {
+            margin: 0 0 8px;
+            color: var(--azul, #003366);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.04rem;
+        }
+
+        .linea-card p {
+            margin: 0;
+            color: #486581;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+
+        .protocolos-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 36px;
+        }
+
+        .protocolo-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 22px;
+            background: #ffffff;
+            border: 1px solid #d9e2ec;
+            border-top: 4px solid var(--dorado, #fdb913);
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(0, 51, 102, 0.045);
+        }
+
+        .protocolo-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .protocolo-estado {
+            padding: 4px 10px;
+            background: #e6f0fa;
+            color: var(--azul, #003366);
+            font-size: 0.72rem;
+            font-weight: 700;
+            border-radius: 999px;
+        }
+
+        .protocolo-estado.activo {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .protocolo-area {
+            color: #627d98;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .protocolo-card h3 {
+            margin: 0 0 10px;
+            color: var(--azul, #003366);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.05rem;
+            line-height: 1.35;
+        }
+
+        .protocolo-card p {
+            margin: 0 0 14px;
+            color: #486581;
+            font-size: 0.88rem;
+            line-height: 1.58;
+        }
+
+        .protocolo-meta {
+            padding-top: 12px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.8rem;
+            color: #334e68;
+        }
+
+        .protocolo-meta strong {
+            color: var(--azul, #003366);
+        }
+
+        .galeria-inv-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 34px;
+        }
+
+        .foto-inv-card {
+            margin: 0;
+            overflow: hidden;
+            background: #f8fafc;
+            border: 1px solid #d9e2ec;
+            border-radius: 14px;
+        }
+
+        .foto-inv-card img {
+            display: block;
+            width: 100%;
+            height: 185px;
+            object-fit: cover;
+            background: #dce5ef;
+        }
+
+        .foto-inv-card figcaption {
+            padding: 14px 16px;
+        }
+
+        .foto-inv-card strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--azul, #003366);
+            font-size: 0.92rem;
+        }
+
+        .foto-inv-card span {
+            display: block;
+            color: #627d98;
+            font-size: 0.82rem;
+            line-height: 1.45;
+        }
+
+        .coord-inv-box {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 22px 26px;
+            background: #ebf0f5;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+        }
+
+        .coord-inv-info span {
+            display: block;
+            margin-bottom: 4px;
+            color: #486581;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .coord-inv-info strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--azul, #003366);
+            font-family: Georgia, "Times New Roman", serif;
+            font-size: 1.12rem;
+        }
+
+        .coord-inv-info p {
+            margin: 0;
+            color: #334e68;
+            font-size: 0.9rem;
+        }
+
+        .btn-centro-inv {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 18px;
+            background: var(--azul, #003366);
+            color: #ffffff;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 999px;
+            transition: background-color 150ms ease;
+        }
+
+        .btn-centro-inv:hover {
+            background: #002244;
+        }
+
+        @media (max-width: 900px) {
+            .protocolos-grid,
+            .galeria-inv-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 640px) {
+            .lineas-grid,
+            .protocolos-grid,
+            .galeria-inv-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
-      <header>
-   <nav aria-label="Navegación principal">
+<header>
+    <nav aria-label="Navegación principal">
         <a href="../Index.html" class="brand">
             <span class="brand-puzzle-logo">
                 <img src="../logo-psiq.jpg" alt="Logos institucionales Departamento de Psiquiatría UANL">
@@ -31,7 +324,7 @@
                         <a href="../Jefatura/Enfermeria.html">Enfermería</a>
                         <hr class="submenu-sep">
                         <a href="../Jefatura/TourVirtual.html">Tour Virtual</a>
-                        <a href="../Jefatura/Antecedentes.html">Antecedentes</a>
+                        <a href="../Jefatura/Antecedentes.html">Historia e Identidad</a>
                         <a href="../Jefatura/Organigrama.html">Organigrama</a>
                         <a href="../Jefatura/Alianzas.html">Alianzas</a>
                     </div>
@@ -69,15 +362,93 @@
         </ul>
     </nav>
 </header>
-    
-  <main class="pagina-interior">
-    <section class="contenido-pagina" id="proyectos-investigacion">
-      <h1>Proyectos de Investigación</h1>
-    </section>
-  </main>
 
-  
-  <footer class="site-footer">
+<main class="pagina-interior">
+    <section class="contenido-pagina" id="proyectos-investigacion">
+        <span class="tarjeta-etiqueta">Producción Científica y Protocolos</span>
+        <h1>Proyectos de Investigación</h1>
+        <p class="seccion-intro">
+            Conoce las líneas de generación y aplicación del conocimiento, los protocolos clínicos vigentes y la actividad académica desarrollada por profesores, residentes y estudiantes del Departamento de Psiquiatría.
+        </p>
+
+        <div class="proy-hero-card">
+            <div class="proy-hero-info">
+                <span>Coordinación General de Investigación · UANL</span>
+                <strong>Generación de Conocimiento en Salud Mental y Neurociencias</strong>
+                <small>Nuestros protocolos cuentan con supervisión metodológica, aprobación de los Comités de Ética e Investigación y apego a las Buenas Prácticas Clínicas.</small>
+            </div>
+            <span class="proy-badge-muestra">Propuesta de Estructura</span>
+        </div>
+
+        <h2 class="subtitulo-bloque">Líneas de Investigación Prioritarias</h2>
+        <div class="lineas-grid">
+            <article class="linea-card">
+                <h3>1. Salud Mental en Población Universitaria y Clínica</h3>
+                <p>Detección oportuna de trastornos afectivos, ansiedad, estrés académico y factores protectores para el bienestar integral en jóvenes y adultos.</p>
+            </article>
+
+            <article class="linea-card">
+                <h3>2. Prevención e Intervención en Conducta Suicida</h3>
+                <p>Identificación de factores de riesgo clínico, protocolos de atención temprana, seguimiento hospitalario y estrategias comunitarias de prevención del suicidio.</p>
+            </article>
+        </div>
+
+        <h2 class="subtitulo-bloque">Proyectos Destacados (Ejemplos de Presentación)</h2>
+        <div class="protocolos-grid">
+            <article class="protocolo-card">
+                <div>
+                    <div class="protocolo-top">
+                        <span class="protocolo-estado activo">Salud Mental</span>
+                        <span class="protocolo-area">Comunidad Universitaria</span>
+                    </div>
+                    <h3>Promoción y Evaluación de la Salud Mental en Estudiantes</h3>
+                    <p>Estudio orientado a identificar indicadores tempranos de malestar emocional, depresión y ansiedad, fortaleciendo redes de apoyo y atención oportuna.</p>
+                </div>
+                <div class="protocolo-meta">
+                    <strong>Enfoque:</strong> Prevención y bienestar psicológico
+                </div>
+            </article>
+
+            <article class="protocolo-card">
+                <div>
+                    <div class="protocolo-top">
+                        <span class="protocolo-estado activo">Prevención del Suicidio</span>
+                        <span class="protocolo-area">Atención Clínica</span>
+                    </div>
+                    <h3>Factores de Riesgo y Estrategias de Prevención del Suicidio</h3>
+                    <p>Análisis clínico de factores asociados a la conducta suicida en adolescentes y adultos para mejorar la intervención temprana y el seguimiento terapéutico.</p>
+                </div>
+                <div class="protocolo-meta">
+                    <strong>Enfoque:</strong> Detección oportuna y seguimiento clínico
+                </div>
+            </article>
+        </div>
+
+        <h2 class="subtitulo-bloque">Actividad Científica y Equipo de Investigación</h2>
+        <div class="galeria-inv-grid">
+            <figure class="foto-inv-card">
+                <img
+                    src="../cenau_junta.jpg"
+                    alt="Equipo de investigación clínica del Departamento de Psiquiatría">
+                <figcaption>
+                    <strong>Equipo de Investigadores y Coordinación</strong>
+                    <span>Personal certificado en Buenas Prácticas Clínicas y seguimiento de protocolos.</span>
+                </figcaption>
+            </figure>
+        </div>
+
+        <div class="coord-inv-box">
+            <div class="coord-inv-info">
+                <span>Colaboración Académica</span>
+                <strong>¿Deseas conocer nuestra infraestructura o colaborar con nosotros?</strong>
+                <p>Consulta las capacidades asistenciales de nuestro centro o acércate al Centro de Investigacion.</p>
+            </div>
+            <a href="CentroInvestigacion.html" class="btn-centro-inv">Ir a Centro de Investigación →</a>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
     <div class="footer-inner">
         <div class="footer-brand">
             <img src="../cintillo.png" alt="Logos institucionales UANL, Hospital Universitario y Departamento de Psiquiatría" class="footer-logo">
